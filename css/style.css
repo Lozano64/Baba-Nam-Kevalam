@@ -1,0 +1,1565 @@
+
+/* =================================
+   THE LOST KINGDOM - BASE DESIGN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: #111827;
+    color: #f8fafc;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+/* MAIN TITLE */
+
+h1 {
+    font-size: 48px;
+    color: #fbbf24;
+    text-align: center;
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 10px #f59e0b80,
+        0 0 25px #f59e0b40;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 32px;
+        padding: 20px;
+    }
+}
+
+
+/* =================================
+   RPG MAIN MENU
+================================= */
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .menu-content {
+        padding: 45px 15px;
+    }
+
+    .menu-content h1 {
+        font-size: 32px;
+    }
+
+    .game-subtitle {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .menu-buttons button {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+
+/* HIDE ELEMENTS */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* PLAYER STATUS PANEL */
+
+.player-status {
+    width: 100%;
+    max-width: 400px;
+
+    margin: 25px auto;
+    padding: 20px;
+
+    background: #1f2937;
+    border: 2px solid #8b6b35;
+    border-radius: 10px;
+
+    box-shadow: 0 0 15px #00000060;
+}
+
+/* =================================
+   PLAYER STATUS & LEVEL THEMES
+================================= */
+
+/* KINGDOM */
+.stats-popup.kingdom-menu {
+    --stats-bg: #55445f;
+    --stats-border: #d6ad65;
+    --stats-title: #ffe0a3;
+    --stats-text: #fff0d5;
+    --stats-button: #963f55;
+}
+
+/* CASTLE INTERIOR */
+.stats-popup.castle-menu {
+    --stats-bg: #48254f;
+    --stats-border: #d4af37;
+    --stats-title: #f5d28a;
+    --stats-text: #fff0d5;
+    --stats-button: #a43d50;
+}
+
+/* ANCIENT RUINS */
+.stats-popup.ancient-ruins-menu {
+    --stats-bg: #60452d;
+    --stats-border: #c69a50;
+    --stats-title: #f5d28a;
+    --stats-text: #f3e4c8;
+    --stats-button: #80552e;
+}
+
+/* ZOMBIE LAND */
+.stats-popup.zombie-menu {
+    --stats-bg: #251719;
+    --stats-border: #991b1b;
+    --stats-title: #ef4444;
+    --stats-text: #e5e7eb;
+    --stats-button: #7f1d1d;
+}
+
+/* SMILE WORLD */
+.stats-popup.smile-menu {
+    --stats-bg: #fff1a8;
+    --stats-border: #e9a23b;
+    --stats-title: #92400e;
+    --stats-text: #78350f;
+    --stats-button: #facc15;
+}
+
+/* APPLY THEME */
+.stats-popup .player-status,
+.stats-popup .level-panel {
+    background: var(--stats-bg, #252a35);
+    border: 2px solid var(--stats-border, #8b6b35);
+}
+
+.stats-popup h3 {
+    color: var(--stats-title, #fbbf24);
+}
+
+.stats-popup .status-item,
+.stats-popup .level-info,
+.stats-popup .xp-info {
+    color: var(--stats-text, #e5e7eb);
+    border-color: var(--stats-border, #374151);
+}
+
+.stats-popup button {
+    background: var(--stats-button, #65452f);
+    color: var(--stats-text, #f5cc78);
+    border-color: var(--stats-border, #c69a50);
+}
+
+.stats-popup button:hover {
+    filter: brightness(1.2);
+}
+
+
+/* =================================
+   BABA NAM KEVALAM - SETTINGS
+================================= */
+
+.settings-screen {
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(133, 65, 24, 0.2),
+            transparent 65%
+        ),
+        linear-gradient(
+            to bottom,
+            #090b13,
+            #171722,
+            #241b18
+        );
+}
+
+.settings-screen[hidden] {
+    display: none;
+}
+
+.settings-container {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 35px 25px;
+
+    background: linear-gradient(
+        145deg,
+        #2a2623,
+        #121319
+    );
+
+    border: 2px solid #80613a;
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.8),
+        inset 0 0 20px rgba(180, 120, 45, 0.08);
+}
+
+.settings-container h2 {
+    color: #e7c47c;
+
+    font-family: Georgia, serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+/* SETTINGS OPTIONS */
+
+.settings-option {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #655039;
+}
+
+.settings-option label {
+    color: #d6bd91;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+.settings-option input[type="range"] {
+    grid-column: 1 / 2;
+
+    width: 100%;
+    accent-color: #d2a65d;
+
+    cursor: pointer;
+}
+
+.settings-option span {
+    grid-column: 2;
+    grid-row: 1 / 3;
+
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* CHECKBOXES */
+
+.settings-option input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+
+    accent-color: #b78c4b;
+    cursor: pointer;
+}
+
+/* BACK BUTTON */
+
+#backFromSettings {
+    width: 100%;
+
+    margin-top: 30px;
+    padding: 14px;
+
+    background: linear-gradient(
+        to bottom,
+        #8e3829,
+        #542019
+    );
+
+    border: 2px solid #bd9551;
+    border-radius: 4px;
+
+    color: #f4dfb0;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#backFromSettings:hover {
+    background: linear-gradient(
+        to bottom,
+        #b34b32,
+        #742b20
+    );
+
+    border-color: #f0c77c;
+    box-shadow: 0 0 15px rgba(218, 145, 68, 0.35);
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .settings-container {
+        padding: 25px 18px;
+    }
+
+    .settings-container h2 {
+        font-size: 21px;
+    }
+}
+
+
+/* =================================
+   BABA NAM KEVALAM - ADVENTURE INTRO
+================================= */
+
+.adventure-intro-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background: #111;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+/* CINEMATIC BACKGROUND */
+.adventure-intro-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("../img/tent.jpg") center / cover no-repeat;
+
+    transform: scale(1);
+    animation: cinematicZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes cinematicZoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.10);
+    }
+}
+
+.adventure-intro-screen[hidden] {
+    display: none;
+}
+
+.adventure-intro-content {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+    animation: introFadeIn 1.5s ease forwards;
+}
+
+.intro-subtitle {
+    color: #c9a66b;
+    font-size: 14px;
+    letter-spacing: 6px;
+    margin-bottom: 25px;
+}
+
+.adventure-intro-content h1 {
+    color: #f0d28a;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 7vw, 65px);
+    letter-spacing: 5px;
+    text-shadow:
+        0 0 10px rgba(240, 190, 90, 0.5),
+        0 0 30px rgba(240, 190, 90, 0.2);
+    margin-bottom: 25px;
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+.intro-description {
+    color: #d2c6ad;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin-bottom: 45px;
+}
+
+#startAdventureButton {
+    padding: 17px 45px;
+    background: linear-gradient(
+        to bottom,
+        #a45b32,
+        #57271e
+    );
+    border: 2px solid #d5ae68;
+    border-radius: 4px;
+
+    color: #fff0c9;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#startAdventureButton:hover {
+    background: linear-gradient(
+        to bottom,
+        #c47a42,
+        #783a27
+    );
+
+    box-shadow: 0 0 25px rgba(230, 174, 83, 0.5);
+    transform: scale(1.05);
+}
+
+.intro-footer {
+    color: #8e806b;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 55px;
+}
+
+@keyframes introFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 10px rgba(240, 190, 90, 0.3);
+    }
+
+    to {
+        text-shadow:
+            0 0 20px rgba(240, 190, 90, 0.8),
+            0 0 40px rgba(240, 190, 90, 0.3);
+    }
+}
+
+@media (max-width: 480px) {
+    .intro-subtitle {
+        font-size: 11px;
+        letter-spacing: 4px;
+    }
+
+    .intro-description {
+        font-size: 14px;
+    }
+
+    #startAdventureButton {
+        padding: 15px 30px;
+        font-size: 12px;
+    }
+}
+
+/* =================================
+   ADVENTURE INTRO ATMOSPHERE
+================================= */
+
+.adventure-intro-screen {
+    position: relative;
+    isolation: isolate;
+}
+
+.intro-atmosphere {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* FOG ANIMATION */
+
+.fog {
+    position: absolute;
+    width: 200%;
+    height: 35%;
+    left: -50%;
+    background: rgba(220, 220, 220, 0.13);
+    filter: blur(35px);
+    border-radius: 50%;
+}
+
+.fog-one {
+    bottom: 5%;
+    animation: fogMoveOne 24s linear infinite alternate;
+}
+
+.fog-two {
+    bottom: 15%;
+    opacity: 0.5;
+    animation: fogMoveTwo 32s linear infinite alternate;
+}
+
+@keyframes fogMoveOne {
+    from { transform: translateX(-10%); }
+    to { transform: translateX(20%); }
+}
+
+@keyframes fogMoveTwo {
+    from { transform: translateX(15%); }
+    to { transform: translateX(-15%); }
+}
+
+/* FIREFLIES */
+
+.fireflies {
+    position: absolute;
+    inset: 0;
+}
+
+.fireflies span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffe69a;
+    box-shadow: 0 0 8px 3px rgba(255, 220, 120, 0.6);
+    animation: fireflyFloat 5s ease-in-out infinite alternate;
+}
+
+.fireflies span:nth-child(1) {
+    left: 15%;
+    top: 65%;
+}
+
+.fireflies span:nth-child(2) {
+    left: 30%;
+    top: 45%;
+    animation-delay: 1s;
+}
+
+.fireflies span:nth-child(3) {
+    left: 50%;
+    top: 70%;
+    animation-delay: 2s;
+}
+
+.fireflies span:nth-child(4) {
+    left: 70%;
+    top: 40%;
+    animation-delay: 0.5s;
+}
+
+.fireflies span:nth-child(5) {
+    left: 85%;
+    top: 65%;
+    animation-delay: 1.5s;
+}
+
+.fireflies span:nth-child(6) {
+    left: 25%;
+    top: 80%;
+    animation-delay: 2.5s;
+}
+
+.fireflies span:nth-child(7) {
+    left: 60%;
+    top: 55%;
+    animation-delay: 3s;
+}
+
+.fireflies span:nth-child(8) {
+    left: 90%;
+    top: 30%;
+    animation-delay: 1.2s;
+}
+
+@keyframes fireflyFloat {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(20px, -30px);
+        opacity: 0.3;
+    }
+}
+
+/* KEEP INTRO CONTENT ABOVE EFFECTS */
+
+.adventure-intro-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* =================================
+   PLAYER CHARACTER - IDLE ANIMATION
+================================= */
+
+.intro-hero {
+    position: absolute;
+
+    width: 220px;
+    height: 440px;
+
+    left: 12%;
+    top: auto;
+    bottom: 0;
+
+    background-image: url("../img/character/hero-idle.png");
+
+    background-size: 600% 100%;
+    background-repeat: no-repeat;
+    background-position: 0% center;
+
+    image-rendering: pixelated;
+
+    z-index: 1;
+
+    animation:
+    heroIdle 1.2s steps(5) infinite,
+    heroAppear 1.5s ease-out forwards,
+    heroFloat 3s ease-in-out infinite,
+    heroSway 4s ease-in-out infinite;
+}
+
+/* IDLE BREATHING ANIMATION */
+
+@keyframes heroIdle {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+/* CHARACTER APPEARANCE */
+
+@keyframes heroAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .intro-hero {
+        width: 130px;
+        height: 260px;
+        left: 3%;
+    }
+}
+
+
+/* =================================
+   HERO INTRO DIALOGUE BOX
+================================= */
+
+.hero-dialogue {
+    position: absolute;
+    left: 50%;
+    bottom: 35px;
+    transform: translateX(-50%);
+    width: min(850px, 85%);
+    padding: 22px 28px;
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 19, 30, 0.96),
+        rgba(8, 10, 20, 0.97)
+    );
+    border: 2px solid #c9a66b;
+    border-radius: 8px;
+    box-shadow:
+        0 0 15px rgba(0, 0, 0, 0.7),
+        inset 0 0 15px rgba(201, 166, 107, 0.12);
+    color: #fff0d0;
+    z-index: 3;
+    display: none;
+}
+
+.dialogue-name {
+    display: inline-block;
+    color: #f2c879;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero-dialogue p {
+    min-height: 45px;
+    color: #eee5d5;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 15px;
+}
+
+#nextDialogueButton {
+    display: block;
+    margin-left: auto;
+    padding: 10px 22px;
+    background: linear-gradient(to bottom, #a45b32, #57271e);
+    border: 1px solid #d5ae68;
+    border-radius: 4px;
+    color: #fff0c9;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#nextDialogueButton:hover {
+    background: #c47a42;
+    transform: scale(1.04);
+}
+
+@media (max-width: 600px) {
+    .hero-dialogue {
+        width: 90%;
+        bottom: 15px;
+        padding: 15px;
+    }
+
+    .hero-dialogue p {
+        font-size: 14px;
+    }
+
+    .dialogue-name {
+        font-size: 15px;
+    }
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        bottom: 0;
+    }
+
+    50% {
+        bottom: 10px;
+    }
+}
+
+@keyframes heroSway {
+    0%, 100% {
+        rotate: 0deg;
+    }
+
+    50% {
+        rotate: 1deg;
+    }
+}
+
+/* WALKING ANIMATION */
+
+/* DIRECTIONAL WALKING ANIMATIONS */
+
+.intro-hero.walking {
+    background-size: 1000% 100%;
+    background-repeat: no-repeat;
+    animation: heroWalk 0.9s steps(9) infinite;
+}
+
+.intro-hero.walk-down {
+    background-image: url("../img/character/hero-walk-down.png");
+}
+
+.intro-hero.walk-up {
+    background-image: url("../img/character/hero-walk-up.png");
+}
+
+.intro-hero.walk-left {
+    background-image: url("../img/character/hero-walk-left.png");
+}
+
+.intro-hero.walk-right {
+    background-image: url("../img/character/hero-walk-right.png");
+}
+
+@keyframes heroWalk {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+/* FORCE HIDDEN ELEMENTS TO STAY HIDDEN */
+[hidden] {
+    display: none !important;
+}
+
+/* FORCE KINGDOM PLAYER LEVEL THEME */
+#playerLevelPopup.kingdom-menu .level-panel {
+    background: linear-gradient(145deg, #55445f, #29243b) !important;
+    border: 2px solid #d6ad65 !important;
+    box-shadow: 0 0 25px #d6ad6540 !important;
+}
+
+#playerLevelPopup.kingdom-menu .level-panel h3 {
+    color: #ffe0a3 !important;
+}
+
+#playerLevelPopup.kingdom-menu .level-info,
+#playerLevelPopup.kingdom-menu .xp-info {
+    color: #fff0d5 !important;
+    border-color: #d6ad65 !important;
+}
+
+#playerLevelPopup.kingdom-menu .level-panel button {
+    background: linear-gradient(to bottom, #963f55, #64283f) !important;
+    color: #fff0d5 !important;
+    border-color: #d6ad65 !important;
+}
+
+/* FORCE CASTLE INTERIOR PLAYER LEVEL THEME */
+#playerLevelPopup.castle-menu .level-panel {
+    background: linear-gradient(145deg, #48254f, #28152f) !important;
+    border: 2px solid #d4af37 !important;
+    box-shadow: 0 0 25px #d4af3740 !important;
+}
+
+#playerLevelPopup.castle-menu .level-panel h3 {
+    color: #f5d28a !important;
+}
+
+#playerLevelPopup.castle-menu .level-info,
+#playerLevelPopup.castle-menu .xp-info {
+    color: #fff0d5 !important;
+    border-color: #d4af37 !important;
+}
+
+#playerLevelPopup.castle-menu .level-panel button {
+    background: linear-gradient(to bottom, #a43d50, #64283f) !important;
+    color: #fff0d5 !important;
+    border-color: #d4af37 !important;
+}
+
+/* FORCE ANCIENT RUINS PLAYER LEVEL THEME */
+#playerLevelPopup.ancient-ruins-menu .level-panel {
+    background: linear-gradient(145deg, #60452d, #382719) !important;
+    border: 2px solid #c69a50 !important;
+    box-shadow: 0 0 25px #c69a5040 !important;
+}
+
+#playerLevelPopup.ancient-ruins-menu .level-panel h3 {
+    color: #f5d28a !important;
+}
+
+#playerLevelPopup.ancient-ruins-menu .level-info,
+#playerLevelPopup.ancient-ruins-menu .xp-info {
+    color: #f3e4c8 !important;
+    border-color: #c69a50 !important;
+}
+
+#playerLevelPopup.ancient-ruins-menu .level-panel button {
+    background: linear-gradient(to bottom, #80552e, #50351e) !important;
+    color: #f3e4c8 !important;
+    border-color: #c69a50 !important;
+}
+
+
+/* =================================
+   SMILE WORLD - PLAYER STATUS
+   COUNTRYSIDE VILLAGE THEME
+================================= */
+
+/* REMOVE CREAM OVERLAY BEHIND PLAYER STATUS */
+#playerStatusPopup.smile-menu:not([hidden]) {
+    background: transparent !important;
+    backdrop-filter: none !important;
+}
+
+/* PLAYER STATUS PANEL */
+#playerStatusPopup.smile-menu .player-status {
+    background: linear-gradient(
+        145deg,
+        #526b50,
+        #354b3a
+    ) !important;
+
+    border: 3px solid #a88958 !important;
+
+    box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* TITLE */
+#playerStatusPopup.smile-menu h3 {
+    color: #f0d69a !important;
+}
+
+/* STATUS TEXT */
+#playerStatusPopup.smile-menu .status-item {
+    color: #e5e2cc !important;
+    border-color: #a88958 !important;
+}
+
+/* CLOSE BUTTON */
+#playerStatusPopup.smile-menu button {
+    background: linear-gradient(
+        to bottom,
+        #718b55,
+        #435d3e
+    ) !important;
+
+    color: #ffffff !important;
+    border: 2px solid #a88958 !important;
+}
+
+/* SMILE WORLD - BLURRED BACKGROUND */
+#playerStatusPopup.smile-menu:not([hidden]) {
+    background: rgba(15, 25, 15, 0.25) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+}
+
+
+/* =================================
+   SMILE WORLD - GAME MENU
+   COUNTRYSIDE VILLAGE THEME
+================================= */
+
+.game-menu-panel.smile-menu {
+    background: linear-gradient(
+        145deg,
+        #354b3a,
+        #25382b
+    ) !important;
+
+    border: 3px solid #a88958 !important;
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.45),
+        inset 0 0 15px rgba(168, 137, 88, 0.12);
+}
+
+.game-menu-panel.smile-menu h2 {
+    color: #f0d69a !important;
+    text-shadow: 1px 2px 3px #172719;
+}
+
+.game-menu-panel.smile-menu button {
+    background: linear-gradient(
+        to bottom,
+        #718b55,
+        #435d3e
+    ) !important;
+
+    color: #ffffff !important;
+
+    border: 2px solid #a88958 !important;
+    border-radius: 6px;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 9px;
+
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.game-menu-panel.smile-menu button:hover {
+    background: linear-gradient(
+        to bottom,
+        #8ba66b,
+        #526b50
+    ) !important;
+
+    border-color: #e0c58c !important;
+    transform: scale(1.04);
+}
+
+
+/* =================================
+   SMILE WORLD - INVENTORY
+   COUNTRYSIDE VILLAGE THEME
+================================= */
+
+#inventoryScreen.smile-menu:not([hidden]) {
+    background: rgba(15, 25, 15, 0.25) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+#inventoryScreen.smile-menu .inventory-panel,
+#inventoryScreen.smile-menu .equipment-panel {
+    background: linear-gradient(
+        145deg,
+        #526b50,
+        #354b3a
+    ) !important;
+
+    border: 3px solid #a88958 !important;
+
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4) !important;
+
+    color: #e5e2cc !important;
+}
+
+#inventoryScreen.smile-menu h3 {
+    color: #f0d69a !important;
+}
+
+#inventoryScreen.smile-menu .inventory-list {
+    background: #293e30 !important;
+    border: 2px solid #a88958 !important;
+    color: #e5e2cc !important;
+}
+
+#inventoryScreen.smile-menu .empty-inventory {
+    color: #c5cdb3 !important;
+}
+
+#inventoryScreen.smile-menu .equipment-slot {
+    background: #435d3e !important;
+    border: 2px solid #a88958 !important;
+    color: #ffffff !important;
+}
+
+#inventoryScreen.smile-menu .equipment-slot-info {
+    color: #e5e2cc !important;
+}
+
+#inventoryScreen.smile-menu button {
+    background: linear-gradient(
+        to bottom,
+        #718b55,
+        #435d3e
+    ) !important;
+
+    color: #ffffff !important;
+    border: 2px solid #a88958 !important;
+}
+
+#inventoryScreen.smile-menu button:hover {
+    background: linear-gradient(
+        to bottom,
+        #8ba66b,
+        #526b50
+    ) !important;
+
+    border-color: #e0c58c !important;
+}
+
+/* =================================
+   CINEMATIC CHAPTER TITLE
+================================= */
+
+.adventure-intro-content.chapter-title {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 90%;
+    max-width: 1000px;
+    text-align: center;
+    z-index: 2;
+    animation: chapterReveal 1.5s ease-out forwards;
+}
+
+.chapter-title .intro-subtitle {
+    color: #d5b879;
+    font-size: 15px;
+    letter-spacing: 7px;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px #000;
+}
+
+.chapter-title h1 {
+    color: #f4d58e;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 65px);
+    letter-spacing: clamp(1px, 0.4vw, 4px);
+    margin-bottom: 12px;
+    text-shadow:
+        0 0 12px rgba(240, 190, 90, 0.6),
+        0 3px 8px #000;
+    white-space: normal;
+}
+
+.chapter-title .intro-description {
+    color: #e4d5b8;
+    font-size: 17px;
+    text-shadow: 0 2px 6px #000;
+}
+
+@keyframes chapterReveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -15px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* CHAPTER TITLE FADE OUT */
+.chapter-title.fade-out {
+    animation: chapterFadeOut 0.7s ease-in forwards;
+}
+
+@keyframes chapterFadeOut {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+}
+
+/* CINEMATIC TEXT REVEAL */
+
+.chapter-title .intro-subtitle,
+.chapter-title h1,
+.chapter-title .intro-description {
+    opacity: 0;
+    animation: textReveal 1s ease-out forwards;
+}
+
+.chapter-title .intro-subtitle {
+    animation-delay: 0.3s;
+}
+
+.chapter-title h1 {
+    animation-delay: 0.8s;
+}
+
+.chapter-title .intro-description {
+    animation-delay: 1.4s;
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CINEMATIC VIGNETTE */
+.adventure-intro-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(0, 0, 0, 0.25) 75%,
+        rgba(0, 0, 0, 0.55) 100%
+    );
+}
+
+/* SECRET FOREST PATH ENTRANCE */
+#secretPathEntrance {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    width: 100px;
+    height: 120px;
+    z-index: 5;
+    cursor: pointer;
+}
+
+/* SECRET FOREST SCREEN */
+#secretForestScreen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            rgba(0, 20, 10, 0.35),
+            rgba(0, 10, 5, 0.75)
+        ),
+        url("../img/background/secret-forest-bg.png") center / cover no-repeat;
+    z-index: 100;
+}
+
+.secret-forest-title {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e8f5d0;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    text-shadow: 0 0 12px #183d20;
+}
+
+/* SECRET FOREST PLAYABLE AREA */
+.secret-forest-world {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(
+            rgba(0, 20, 10, 0.25),
+            rgba(0, 10, 5, 0.45)
+        ),
+        url("../img/background/secret-forest-bg.png")
+        center / cover no-repeat;
+    overflow: hidden;
+}
+
+/* RETURN TO KINGDOM BUTTON */
+#returnToKingdomButton {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 25px;
+    background: #25452d;
+    border: 2px solid #c99b4b;
+    border-radius: 6px;
+    color: #fff0d0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 110;
+}
+
+#returnToKingdomButton:hover {
+    background: #3b6843;
+}
+
+/* SECRET FOREST PLAYER VISIBILITY */
+
+#secretForestScreen #gameWorld {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10 !important;
+    overflow: hidden;
+    background: transparent !important;
+}
+
+#secretForestScreen .game-character.active-character {
+    display: block !important;
+    z-index: 20 !important;
+}
+
+/* HIDE KINGDOM BACKGROUND INSIDE SECRET FOREST */
+#secretForestScreen .game-world-background {
+    display: none !important;
+}
+
+/* HIDE KINGDOM GUARD IN SECRET FOREST */
+#secretForestScreen #kingdomGuard {
+    display: none !important;
+}
+
+/* LOST TRAVELER NPC */
+#lostTraveler {
+    position: absolute;
+    left: 72%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    z-index: 30;
+    text-align: center;
+    color: white;
+}
+
+.lost-traveler-sprite {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+    background-image: url("../img/npc/lost-traveler-spritesheet.png");
+    background-repeat: no-repeat;
+    background-size: 500% 500%;
+    background-position: 0% 0%;
+    image-rendering: pixelated;
+    animation: lostTravelerIdle 1.2s steps(4) infinite;
+}
+
+@keyframes lostTravelerIdle {
+    from {
+        background-position: 0px 0px;
+    }
+    to {
+        background-position: -560px 0px;
+    }
+}
+
+.lost-traveler-name {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffe9a3;
+    text-shadow: 2px 2px 3px black;
+}
+
+.lost-traveler-hint {
+    margin-top: 5px;
+    font-size: 11px;
+    color: white;
+    text-shadow: 2px 2px 3px black;
+}
+
+/* HIDDEN PATH TO ZOMBIE LAND */
+#zombiePathEntrance {
+    position: absolute;
+    left: 43%;
+    top: 20%;
+    width: 180px;
+    height: 390px;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+/* REVEAL AFTER THE TRAVELER'S DIALOGUE */
+#zombiePathEntrance.unlocked {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.zombie-path-trail {
+    position: absolute;
+    left: 35%;
+    top: 0;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        #253a25,
+        #705b37,
+        #392c20
+    );
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(190, 220, 120, 0.25);
+}
+
+.zombie-path-foliage {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 15% 20%, #17351e 0 22%, transparent 24%),
+        radial-gradient(ellipse at 85% 25%, #1d4325 0 24%, transparent 26%),
+        radial-gradient(ellipse at 10% 65%, #193b20 0 25%, transparent 27%),
+        radial-gradient(ellipse at 90% 72%, #17351e 0 25%, transparent 27%);
+    filter: drop-shadow(0 0 5px #102515);
+}
+
+#zombiePathHint {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    color: #eaffbd;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px black;
+    display: none;
+}
+
+/* MYSTERIOUS FOREST RUINS - NPC */
+
+#ironSwordTraveler {
+    position: absolute;
+    left: 15%;
+    bottom: 22%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+/* MYSTERIOUS TRAVELER - IDLE SPRITE ANIMATION */
+
+/* MYSTERIOUS TRAVELER - 6 FRAME IDLE ANIMATION */
+
+.iron-sword-traveler-sprite {
+    width: 140px;
+    height: 250px;
+
+    background-image: url("../img/npc/mysterious-traveler-idle.png");
+    background-size: 600% 100%;
+    background-repeat: no-repeat;
+    background-position: 0% center;
+
+    image-rendering: pixelated;
+
+    animation: travelerIdleFrames 1.8s steps(5, end) infinite;
+}
+
+@keyframes travelerIdleFrames {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+/* MYSTERIOUS TRAVELER - TALKING ANIMATION */
+
+.iron-sword-traveler-sprite.talking {
+    background-image: url("../img/npc/mysterious-traveler-talk.png");
+    background-size: 600% 100%;
+    background-repeat: no-repeat;
+
+    animation: travelerTalkFrames 1.2s steps(5, end) infinite;
+}
+
+@keyframes travelerTalkFrames {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}/* MYSTERIOUS TRAVELER - TALKING ANIMATION */
+
+.iron-sword-traveler-sprite.talking {
+    background-image: url("../img/npc/mysterious-traveler-talk.png");
+    background-size: 600% 100%;
+    background-repeat: no-repeat;
+
+    animation: travelerTalkFrames 1.2s steps(5, end) infinite;
+}
+
+@keyframes travelerTalkFrames {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+#ironSwordTraveler p {
+    color: #f5d28a;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 2px 2px 3px #000;
+    margin-top: 5px;
+}
+
+#ironSwordTravelerHint {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #fff0c9;
+    background: rgba(15, 15, 15, 0.9);
+    border: 1px solid #d5ae68;
+    padding: 6px 10px;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+/* MYSTERIOUS TRAVELER - GIVE SWORD ANIMATION */
+
+.iron-sword-traveler-sprite.giving-sword {
+    width: 140px;
+    height: 250px;
+
+    background-image: url("../img/npc/mysterious-traveler-give-sword.png");
+    background-size: 800% 100%;
+    background-repeat: no-repeat;
+
+    animation: travelerGiveSwordFrames 1.6s steps(7, end) forwards;
+}
+
+@keyframes travelerGiveSwordFrames {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+/* HIDE KINGDOM BACKGROUND INSIDE ZOMBIE LAND */
+#zombieLandScreen .game-world-background {
+    display: none !important;
+}
+
+/* HIDE KINGDOM GUARD IN ZOMBIE LAND */
+#zombieLandScreen #kingdomGuard {
+    display: none !important;
+}
+
+/* HIDE KINGDOM GUARD INSIDE ANCIENT RUINS */
+#ancientRuinsScreen #kingdomGuard {
+    display: none !important;
+}

@@ -1,0 +1,723 @@
+
+/* =================================
+   BABA NAM KEVALAM
+   TWO CHARACTER SYSTEM
+================================= */
+
+/* GAME WORLD */
+
+.game-world {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    margin: 25px 0;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(133, 100, 55, 0.35),
+            transparent 65%
+        ),
+        linear-gradient(
+            to bottom,
+            #111923,
+            #26352d 65%,
+            #17251e
+        );
+
+    border: 2px solid #80613a;
+    border-radius: 8px;
+
+    box-shadow:
+        inset 0 0 35px rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* WORLD ATMOSPHERE */
+
+.game-world-background {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 210, 130, 0.08),
+            transparent 20%
+        ),
+        radial-gradient(
+            circle at 80% 35%,
+            rgba(255, 210, 130, 0.08),
+            transparent 20%
+        );
+
+    pointer-events: none;
+}
+
+/* CHARACTER BASE */
+
+/* CHARACTER BASE */
+
+.game-character {
+    position: absolute;
+    bottom: 25px;
+
+    width: 120px;
+    height: 220px;
+
+    background-repeat: no-repeat;
+    background-position: 0 center;
+    background-size: 600% 100%;
+
+    image-rendering: auto;
+
+    z-index: 2;
+    will-change: left, top;
+
+    transition: filter 0.2s ease;
+}
+
+/* CHARACTER 1 */
+
+.character-one {
+    left: 30%;
+
+    background-image: url("../img/character/hero-idle.png");
+
+    animation: characterOneIdle 1.2s steps(5) infinite;
+}
+
+/* CHARACTER 2 */
+
+.character-two {
+    left: 55%;
+    background-image: url("../img/character/hero-idle2.png");
+    animation: characterTwoIdle 1.2s steps(5) infinite;
+}
+
+/* ACTIVE CHARACTER */
+
+.active-character {
+    filter:
+        drop-shadow(0 0 8px rgba(255, 207, 100, 0.65));
+}
+
+/* COMPANION CHARACTER */
+
+.companion-character {
+    filter:
+        drop-shadow(0 0 3px rgba(180, 190, 210, 0.2));
+}
+
+/* CHARACTER SWITCH HINT */
+
+.character-switch-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+
+    padding: 7px 12px;
+
+    background: rgba(10, 12, 16, 0.8);
+
+    border: 1px solid #80613a;
+    border-radius: 4px;
+
+    color: #e7c47c;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* IDLE ANIMATIONS */
+
+@keyframes characterOneIdle {
+    from {
+        background-position: 0 center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+@keyframes characterTwoIdle {
+    from {
+        background-position: 0 center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    .game-world {
+        height: 280px;
+    }
+
+    .game-character {
+        width: 90px;
+        height: 170px;
+    }
+
+    .character-one {
+        left: 20%;
+    }
+
+    .character-two {
+        left: 55%;
+    }
+
+    .character-switch-hint {
+        font-size: 9px;
+    }
+}
+
+
+/* =================================
+   WALKING ANIMATIONS
+================================= */
+
+/* BARAK - 10 WALKING FRAMES */
+.character-one.walking {
+    background-size: 600% 100%;
+    animation: characterWalk 0.8s steps(5) infinite;
+}
+
+/* BASTE - 8 WALKING FRAMES */
+.character-two.walking {
+    background-size: 800% 100%;
+    animation: characterWalk 1s steps(7) infinite;
+}
+
+/* WALKING ANIMATION */
+@keyframes characterWalk {
+    from {
+        background-position: 0 center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+/* CHARACTER 1 DIRECTIONS */
+.character-one.walk-down {
+    background-image: url("../img/character/hero-walk-down.png");
+}
+
+.character-one.walk-up {
+    background-image: url("../img/character/hero-walk-up.png");
+}
+
+.character-one.walk-left {
+    background-image: url("../img/character/hero-walk-left.png");
+}
+
+.character-one.walk-right {
+    background-image: url("../img/character/hero-walk-right.png");
+}
+
+/* CHARACTER 2 DIRECTIONS */
+.character-two.walk-down {
+    background-image: url("../img/character/hero2-walk-down.png");
+}
+
+.character-two.walk-up {
+    background-image: url("../img/character/hero2-walk-up.png");
+}
+
+.character-two.walk-left {
+    background-image: url("../img/character/hero2-walk-left.png");
+}
+
+.character-two.walk-right {
+    background-image: url("../img/character/hero2-walk-right.png");
+}
+
+
+
+/* =================================
+   CHARACTER SELECTION SCREEN
+================================= */
+
+
+.character-selection-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    /* Match the login screen background */
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(105, 55, 30, 0.42),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 10% 55%,
+            rgba(76, 39, 25, 0.30),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 90% 55%,
+            rgba(76, 39, 25, 0.25),
+            transparent 42%
+        ),
+        linear-gradient(
+            180deg,
+            #10111a 0%,
+            #15131a 55%,
+            #100e13 100%
+        );
+}
+
+.character-selection-screen[hidden] {
+    display: none !important;
+}
+
+
+.character-selection-content {
+    width: min(950px, 100%);
+    text-align: center;
+    color: #f5e8c5;
+}
+
+.character-selection-content > h1 {
+    margin: 0 0 12px;
+    color: #ffc52e;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 58px);
+    letter-spacing: 3px;
+    text-shadow:
+        0 0 8px #ffbd35,
+        0 0 22px rgba(255, 177, 30, 0.55);
+}
+
+.character-selection-content > p {
+    margin: 0 0 35px;
+    color: #d7d9e2;
+    font-size: 17px;
+}
+
+.character-selection-options {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    margin: 0 auto 30px;
+}
+
+.character-option {
+    width: 280px;
+    min-height: 350px;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    background: linear-gradient(
+        145deg,
+        rgba(42, 49, 68, 0.96),
+        rgba(17, 23, 39, 0.98)
+    );
+    border: 2px solid #74603d;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: 0.25s ease;
+}
+
+.character-option:hover {
+    transform: translateY(-7px);
+    border-color: #d9a83e;
+    box-shadow: 0 0 22px rgba(255, 190, 55, 0.25);
+}
+
+.character-option.selected {
+    border: 3px solid #ffc52e;
+    background: linear-gradient(
+        145deg,
+        rgba(83, 65, 35, 0.95),
+        rgba(24, 27, 40, 0.98)
+    );
+    box-shadow:
+        0 0 12px rgba(255, 197, 46, 0.65),
+        0 0 35px rgba(255, 197, 46, 0.25);
+}
+
+.character-preview {
+    width: 120px;
+    height: 170px;
+    margin: 0 auto 15px;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 600% 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.barak-preview {
+    background-image: url("../img/character/hero-idle.png");
+}
+
+.baste-preview {
+    background-image: url("../img/character/hero-idle2.png");
+}
+
+.character-option h2 {
+    margin: 10px 0 18px;
+    color: #ffd36a;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.character-option button,
+#confirmCharacterButton,
+#backToMainMenuFromSelection {
+    padding: 12px 20px;
+    color: #241a0b;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+    background: linear-gradient(#ffe29a, #d99a2b);
+    border: 2px solid #fff0bd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.character-option button:hover,
+#confirmCharacterButton:not(:disabled):hover,
+#backToMainMenuFromSelection:hover {
+    background: linear-gradient(#fff0bd, #f0b83e);
+    transform: scale(1.04);
+}
+
+#confirmCharacterButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#backToMainMenuFromSelection {
+    margin-left: 12px;
+    color: #eee;
+    background: linear-gradient(#555d70, #303747);
+    border-color: #8991a3;
+}
+
+@media (max-width: 650px) {
+    .character-selection-options {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .character-option {
+        width: min(300px, 100%);
+        min-height: 300px;
+    }
+
+    .character-preview {
+        height: 130px;
+    }
+}
+
+
+/* =================================
+   CHARACTER SELECTION - LOGIN THEME
+================================= */
+
+/* Main centered panel */
+.character-selection-content {
+    width: min(760px, 100%);
+    padding: 38px 32px;
+    box-sizing: border-box;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #252321,
+        #171619 75%,
+        #111116
+    );
+
+    border: 2px solid #927044;
+    border-radius: 10px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.55),
+        0 0 35px rgba(119, 68, 35, 0.18),
+        inset 0 1px rgba(255, 220, 150, 0.08);
+}
+
+/* Small tagline above heading */
+.character-selection-content::before {
+    content: "THE LEGEND BEGINS";
+    display: block;
+    margin-bottom: 18px;
+
+    color: #c49b55;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+}
+
+/* Main heading */
+.character-selection-content > h1 {
+    margin: 0 0 12px;
+    color: #e8c77e;
+
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 43px);
+    letter-spacing: 3px;
+
+    text-shadow: 0 2px 5px #000;
+}
+
+/* Subtitle */
+.character-selection-content > p {
+    margin: 0 0 30px;
+    color: #c7b99e;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+}
+
+/* Character cards */
+.character-option {
+    width: 280px;
+    min-height: 330px;
+    padding: 22px 18px;
+
+    background: linear-gradient(
+        145deg,
+        #292725,
+        #19181a
+    );
+
+    border: 2px solid #80613a;
+    border-radius: 9px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.35),
+        inset 0 1px rgba(255, 220, 150, 0.05);
+
+    transition: 0.25s ease;
+}
+
+.character-option:hover {
+    transform: translateY(-5px);
+    border-color: #c49b55;
+
+    box-shadow:
+        0 0 18px rgba(190, 137, 67, 0.2);
+}
+
+/* Selected character */
+.character-option.selected {
+    border: 2px solid #e0b96f;
+
+    background: linear-gradient(
+        145deg,
+        #393027,
+        #211d1a
+    );
+
+    box-shadow:
+        0 0 15px rgba(218, 166, 83, 0.25);
+}
+
+/* Character names */
+.character-option h2 {
+    color: #e8c77e;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+/* Select buttons */
+.character-option button {
+    color: #f1dfba;
+
+    background: linear-gradient(
+        145deg,
+        #713b2c,
+        #42231e
+    );
+
+    border: 2px solid #b58a4d;
+    border-radius: 6px;
+
+    font-family: Georgia, serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.character-option button:hover {
+    background: linear-gradient(
+        145deg,
+        #914d36,
+        #603126
+    );
+
+    border-color: #e0b96f;
+}
+
+/* Confirm button */
+#confirmCharacterButton {
+    color: #f1dfba;
+
+    background: linear-gradient(
+        145deg,
+        #713b2c,
+        #42231e
+    );
+
+    border: 2px solid #b58a4d;
+    border-radius: 6px;
+
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+#confirmCharacterButton:disabled {
+    opacity: 0.4;
+}
+
+/* Back button */
+#backToMainMenuFromSelection {
+    color: #e0d5c3;
+
+    background: linear-gradient(
+        145deg,
+        #292a30,
+        #17181e
+    );
+
+    border: 2px solid #806d52;
+    border-radius: 6px;
+
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    .character-selection-content {
+        padding: 28px 16px;
+    }
+
+    .character-selection-options {
+        gap: 16px;
+    }
+
+    .character-option {
+        width: min(300px, 100%);
+    }
+}
+
+/* Better screen fit */
+.character-selection-content {
+    padding: 26px 28px;
+}
+
+.character-selection-content > h1 {
+    margin-bottom: 8px;
+}
+
+.character-selection-content > p {
+    margin-bottom: 22px;
+}
+
+.character-selection-options {
+    gap: 24px;
+    margin-bottom: 22px;
+}
+
+.character-option {
+    min-height: 305px;
+    padding: 18px;
+}
+
+.character-preview {
+    margin-bottom: 10px;
+}
+
+.character-option h2 {
+    margin: 8px 0 14px;
+}
+
+/* Confirm Character - Login Button Style */
+#confirmCharacterButton {
+    color: #f1dfba !important;
+    background: linear-gradient(
+        145deg,
+        #713b2c,
+        #42231e
+    ) !important;
+
+    border: 2px solid #b58a4d !important;
+    border-radius: 6px;
+
+    font-family: Georgia, serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    transition: 0.2s ease;
+}
+
+#confirmCharacterButton:not(:disabled):hover {
+    color: #fff0c5 !important;
+    background: linear-gradient(
+        145deg,
+        #914d36,
+        #603126
+    ) !important;
+
+    border-color: #e0b96f !important;
+}
+
+#confirmCharacterButton:disabled {
+    color: #a99b82 !important;
+    background: #39332c !important;
+    border-color: #65543e !important;
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* BACK BUTTON - DARK STYLE */
+#backToMainMenuFromSelection,
+#backToMainMenuFromSelection:hover {
+    color: #e0d5c3 !important;
+
+    background: linear-gradient(
+        145deg,
+        #292a30,
+        #17181e
+    ) !important;
+
+    border: 2px solid #806d52 !important;
+    border-radius: 6px;
+
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+    transform: none;
+    box-shadow: none;
+}
+
+#backToMainMenuFromSelection:hover {
+    border-color: #c49b55 !important;
+    color: #f1dfba !important;
+}

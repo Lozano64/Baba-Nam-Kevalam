@@ -1,0 +1,325 @@
+
+/* =================================
+   BABA NAM KEVALAM
+   MEDIEVAL FANTASY STORY SCREEN
+================================= */
+
+
+.story-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 30px 20px;
+    overflow: hidden;
+
+    background: transparent;
+}
+
+
+/* STORY CONTAINER */
+
+
+.story-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: none;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+/* CHAPTER TITLE */
+
+.story-chapter {
+    color: #b78c4b;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 5px;
+
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* STORY HEADING */
+
+.story-container h2 {
+    color: #e7c47c;
+
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 44px);
+
+    line-height: 1.3;
+    text-align: center;
+
+    margin-bottom: 30px;
+
+    text-shadow:
+        0 2px 3px #000,
+        0 0 15px rgba(218, 165, 75, 0.35);
+}
+
+/* STORY TEXT */
+
+
+#storyText {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 8px);
+    min-height: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 25px 45px;
+
+    background: rgba(8, 12, 18, 0.72);
+
+    border: 3px solid #c99b4a;
+    border-radius: 8px;
+
+    color: #fff0d0;
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 2vw, 28px);
+    line-height: 1.7;
+    text-align: center;
+
+    text-shadow:
+        0 2px 5px #000,
+        0 0 15px rgba(0, 0, 0, 0.9);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.4),
+        inset 0 0 25px rgba(0, 0, 0, 0.25);
+
+    z-index: 10;
+    pointer-events: none;
+
+    animation: storyTextReveal 1.8s ease-out forwards;
+}
+
+
+@keyframes storyTextReveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 25px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        filter: blur(0);
+    }
+}
+
+
+
+/* CHOICE BUTTONS - BOTTOM CENTER */
+
+.story-choices {
+    position: fixed;
+    left: 50%;
+    bottom: 7%;
+    transform: translateX(-50%);
+
+    width: min(90%, 450px);
+    z-index: 12;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* KEEP CHARACTER ON THE GROUND */
+#gameWorld .game-character {
+    z-index: 2;
+}
+
+
+/* CINEMATIC CHOICE POP-UP */
+
+.story-choices {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.story-choices.show-choices {
+    opacity: 1;
+    visibility: visible;
+}
+
+.story-choices.show-choices button {
+    animation: choicePopUp 0.65s ease-out both;
+}
+
+.story-choices.show-choices button:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.story-choices.show-choices button:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.story-choices.show-choices button:nth-child(3) {
+    animation-delay: 0.5s;
+}
+
+@keyframes choicePopUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+
+/* GOLD DECORATIVE CORNERS */
+
+#storyText::before,
+#storyText::after {
+    content: "❖";
+    position: absolute;
+
+    color: #e5b85e;
+    font-size: 25px;
+}
+
+#storyText::before {
+    top: 5px;
+    left: 12px;
+}
+
+#storyText::after {
+    bottom: 5px;
+    right: 12px;
+}
+
+/* STORY NARRATION FADE OUT */
+.story-text-fade-out {
+    animation: storyTextFadeOut 0.5s ease forwards !important;
+}
+
+@keyframes storyTextFadeOut {
+    from {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        filter: blur(5px);
+    }
+}
+
+
+/* FOREST GAME WORLD BACKGROUND */
+
+#gameWorld {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+#gameWorld .game-world-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image: url("../img/background/mysterious-forest-night.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: background-image 1s ease-in-out;
+}
+
+/* FANTASY STORY CHOICE BUTTONS */
+
+.story-choices button {
+    padding: 14px 20px;
+
+    background: linear-gradient(
+        180deg,
+        #49351f,
+        #241a12
+    );
+
+    border: 2px solid #c99b4b;
+    border-radius: 6px;
+
+    color: #fff0d0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.5),
+        inset 0 0 10px rgba(201, 155, 75, 0.15);
+
+    transition: 0.25s ease;
+}
+
+.story-choices button:hover {
+    background: linear-gradient(
+        180deg,
+        #75542b,
+        #3b2918
+    );
+
+    border-color: #ffe0a0;
+    transform: scale(1.04);
+    box-shadow: 0 0 15px rgba(201, 155, 75, 0.5);
+}
+
+
+/* =================================
+   KINGDOM GUARD NPC
+================================= */
+
+#kingdomGuard {
+    position: absolute;
+    left: 50%;
+    bottom: 300px;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 190px;
+    z-index: 5;
+}
+
+#kingdomGuard img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}

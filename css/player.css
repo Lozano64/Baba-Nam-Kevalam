@@ -1,0 +1,808 @@
+.player-status h3 {
+    color: #fbbf24;
+    text-align: center;
+
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px;
+
+    color: #e5e7eb;
+    font-size: 15px;
+
+    border-bottom: 1px solid #374151;
+}
+
+.status-item:last-child {
+    border-bottom: none;
+}
+
+/* =================================
+   FANTASY PLAYER PROFILE DESIGN
+================================= */
+
+.profile-screen:not([hidden]) {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    color: #f5e6c8;
+    background:
+        radial-gradient(circle at top, rgba(120, 82, 42, 0.25), transparent 50%),
+        linear-gradient(180deg, #111827, #252b3a);
+}
+
+.profile-screen h2 {
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    text-align: center;
+    color: #ffda85;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    padding: 20px;
+    margin: 0;
+    background: linear-gradient(180deg, #49331f, #291d15);
+    border: 3px solid #c99a4a;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    text-shadow: 0 2px 5px #000;
+}
+
+.profile-info {
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    padding: 25px 30px;
+    background: rgba(35, 30, 28, 0.96);
+    border: 3px solid #c99a4a;
+    border-top: 1px solid #806034;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.profile-info p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 5px;
+    margin: 0;
+    color: #e8d8bd;
+    font-size: 17px;
+    border-bottom: 1px solid rgba(201, 154, 74, 0.3);
+}
+
+.profile-info p:last-child {
+    border-bottom: none;
+}
+
+.profile-info span {
+    color: #ffda85;
+    font-weight: bold;
+}
+
+#backToMenuButton {
+    width: 100%;
+    max-width: 480px;
+    padding: 15px;
+    color: #ffdf91;
+    background: linear-gradient(180deg, #75502d, #392719);
+    border: 3px solid #c99a4a;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#backToMenuButton:hover {
+    background: linear-gradient(180deg, #a8783d, #604126);
+    color: white;
+}
+
+/* PLAYER STATUS AND LEVEL POPUPS */
+.stats-popup:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: rgba(5, 8, 18, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+/* POPUP PANELS */
+.stats-popup .player-status,
+.stats-popup .level-panel {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    box-sizing: border-box;
+
+    background: linear-gradient(145deg, #252a35, #171b24);
+    border: 2px solid #8b6b35;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #00000080;
+}
+
+/* CLOSE BUTTONS */
+.stats-popup button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 30px;
+
+    background: #65452f;
+    color: #f5cc78;
+    border: 2px solid #c69a50;
+    border-radius: 6px;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =================================
+   ENTER ZOMBIE LAND BUTTON
+================================= */
+
+#enterZombieLandButton {
+    position: relative;
+
+    padding: 10px 10px;
+
+    background: linear-gradient(
+        180deg,
+        #642727,
+        #351516
+    );
+
+    border: 2px solid #b58a48;
+    border-radius: 4px;
+
+    color: #f3d9a2;
+
+    font-family: Georgia, serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-shadow: 0 2px 3px #1b0808;
+
+    box-shadow:
+        0 4px 0 #21100e,
+        0 0 12px rgba(160, 45, 35, 0.25);
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+/* HOVER EFFECT */
+
+#enterZombieLandButton:hover {
+    background: linear-gradient(
+        180deg,
+        #873535,
+        #501b1b
+    );
+
+    border-color: #e5bd70;
+
+    color: #fff0c9;
+
+    box-shadow:
+        0 4px 0 #21100e,
+        0 0 18px rgba(190, 65, 45, 0.55);
+
+    transform: translateY(-2px);
+}
+
+/* CLICK EFFECT */
+
+#enterZombieLandButton:active {
+    transform: translateY(2px);
+
+    box-shadow:
+        0 1px 0 #21100e,
+        0 0 8px rgba(190, 65, 45, 0.3);
+}
+
+/* =================================
+   KINGDOM - ZOMBIE LAND PORTAL
+================================= */
+
+.kingdom-portal {
+    position: absolute;
+
+    width: 230px;
+    height: 320px;
+
+    left: 91%;
+    top: 85%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #06151b;
+
+    border: 7px solid #36dcb0;
+
+    box-shadow:
+        0 0 15px #36dcb0,
+        0 0 35px #20c99b,
+        0 0 70px rgba(35, 220, 170, 0.65),
+        inset 0 0 25px #28d9ad;
+
+    overflow: hidden;
+
+    z-index: 0;
+    pointer-events: none;
+
+    animation: kingdomPortalGlow 2s ease-in-out infinite alternate;
+}
+
+/* PORTAL VORTEX */
+
+.portal-vortex {
+    position: absolute;
+    inset: 5px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #020812 0%,
+            #09232e 30%,
+            transparent 70%
+        ),
+        conic-gradient(
+            #073b38,
+            #38e9b0,
+            #172d64,
+            #9146a0,
+            #087f70,
+            #38e9b0,
+            #073b38
+        );
+
+    animation: kingdomVortexSpin 5s linear infinite;
+}
+
+/* INNER SWIRLING ENERGY */
+
+.portal-vortex::before {
+    content: "";
+    position: absolute;
+    inset: 12%;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        transparent,
+        #36ffc1,
+        transparent,
+        #a64ee0,
+        transparent
+    );
+
+    filter: blur(12px);
+
+    animation: kingdomVortexSpin 3s linear infinite reverse;
+}
+
+/* PORTAL CENTER */
+
+.portal-vortex::after {
+    content: "";
+
+    position: absolute;
+
+    width: 45%;
+    height: 45%;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #01060b,
+        #061c27 70%,
+        transparent
+    );
+
+    filter: blur(8px);
+}
+
+/* ROTATION */
+
+@keyframes kingdomVortexSpin {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
+}
+
+/* GLOW */
+
+@keyframes kingdomPortalGlow {
+    from {
+        box-shadow:
+            0 0 15px #36dcb0,
+            0 0 35px #20c99b;
+    }
+
+    to {
+        box-shadow:
+            0 0 25px #36ffd0,
+            0 0 65px #20c99b,
+            0 0 90px rgba(35, 220, 170, 0.7);
+    }
+}
+
+/* KEEP KINGDOM OBJECTS IN FRONT */
+
+#alexNPC,
+#enterCastleButton,
+#talkToAlexButton,
+#enterZombieLandButton {
+    position: relative;
+    z-index: 2;
+}
+
+/* ANDREW - THE BOSS */
+
+.andrew-zombie-boss {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+
+    width: 120px;
+    height: 180px;
+
+    transform: translateX(-50%);
+
+    background-image: url("../img/character/andrew-idle.png");
+    background-repeat: no-repeat;
+    background-position: 0 center;
+    background-size: 600% 100%;
+
+    image-rendering: pixelated;
+
+    animation: andrewIdle 1.2s steps(5) infinite;
+
+    z-index: 3;
+}
+
+/* ANDREW IDLE ANIMATION */
+@keyframes andrewIdle {
+    from {
+        background-position: 0 center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+/* ANDREW DIRECTIONAL WALKING ANIMATION */
+
+.andrew-zombie-boss.chasing {
+    background-size: 600% 100%;
+    background-repeat: no-repeat;
+    animation: andrewWalk 0.8s steps(5) infinite;
+    transform: none;
+}
+
+.andrew-zombie-boss.chasing.walk-down {
+    /* DOWN */
+background-image: url("../img/character/andrew/andrew-walk-down.png");
+}
+
+.andrew-zombie-boss.chasing.walk-up {
+    /* UP */
+background-image: url("../img/character/andrew/andrew-walk-up.png");
+}
+
+.andrew-zombie-boss.chasing.walk-left {
+    /* LEFT */
+background-image: url("../img/character/andrew/andrew-walk-left.png");
+}
+
+.andrew-zombie-boss.chasing.walk-right {
+    /* RIGHT */
+background-image: url("../img/character/andrew/andrew-walk-right.png");
+}
+
+@keyframes andrewWalk {
+    from {
+        background-position: 0 center;
+    }
+
+    to {
+        background-position: 100% center;
+    }
+}
+
+/* ANDREW DIRECTIONAL IDLE POSES */
+
+.andrew-zombie-boss.walk-down:not(.chasing) {
+    background-image: url("../img/character/andrew/andrew-walk-down.png");
+    animation: none;
+    background-position: 0 center;
+}
+
+.andrew-zombie-boss.walk-up:not(.chasing) {
+    background-image: url("../img/character/andrew/andrew-walk-up.png");
+    animation: none;
+    background-position: 0 center;
+}
+
+.andrew-zombie-boss.walk-left:not(.chasing) {
+    background-image: url("../img/character/andrew/andrew-walk-left.png");
+    animation: none;
+    background-position: 0 center;
+}
+
+.andrew-zombie-boss.walk-right:not(.chasing) {
+    background-image: url("../img/character/andrew/andrew-walk-right.png");
+    animation: none;
+    background-position: 0 center;
+}
+
+/* ANDREW DIRECTIONAL ATTACK ANIMATIONS */
+.andrew-zombie-boss.attacking {
+    background-repeat: no-repeat;
+    background-size: 600% 100%;
+    animation: andrewAttack 0.8s steps(5) 1 forwards;
+    transform: none;
+}
+
+.andrew-zombie-boss.attacking.walk-left {
+    background-image: url("../img/character/andrew/andrew-attack-left.png");
+    animation: andrewAttack 0.8s steps(5) 1 forwards;
+}
+
+.andrew-zombie-boss.attacking.walk-right {
+    background-image: url("../img/character/andrew/andrew-attack-right.png");
+    animation: andrewAttack 0.8s steps(5) 1 forwards;
+}
+
+@keyframes andrewAttack {
+    from { background-position: 0 center; }
+    to { background-position: 100% center; }
+}
+
+/* ANDREW BOSS HEALTH BAR */
+
+.andrew-boss-health-container {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.andrew-boss-health-container h2 {
+    color: #fbbf24;
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.andrew-boss-health-bar {
+    width: 100%;
+    height: 18px;
+    background: #1a0808;
+    border: 2px solid #783030;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#andrewBossHealthFill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        #7f1d1d,
+        #dc2626,
+        #ef4444
+    );
+    transition: width 0.3s ease;
+}
+
+#andrewBossHealthText {
+    color: #fff;
+    font-size: 12px;
+    margin-top: 5px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+/* ANDREW DEFEATED MESSAGE - ZOMBIE LAND STYLE */
+
+.andrew-defeated-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+
+    width: 80%;
+    max-width: 500px;
+    padding: 30px 20px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 12, 12, 0.98),
+            rgba(5, 8, 10, 0.98)
+        );
+
+    border: 3px solid #991b1b;
+    border-radius: 4px;
+
+    box-shadow:
+        0 0 15px rgba(220, 38, 38, 0.35),
+        inset 0 0 20px rgba(127, 29, 29, 0.2);
+
+    image-rendering: pixelated;
+}
+
+.andrew-defeated-message h1 {
+    color: #ef4444;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 22px;
+    line-height: 1.8;
+
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+
+    text-shadow:
+        3px 3px 0 #450a0a,
+        0 0 12px rgba(239, 68, 68, 0.6);
+}
+
+.andrew-defeated-message p {
+    color: #d1d5db;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 9px;
+    line-height: 2;
+
+    letter-spacing: 1px;
+}
+
+/* ANDREW - ZOMBIE LAND DIALOGUE */
+
+.hero-dialogue.zombie-dialogue {
+    background: linear-gradient(
+        to bottom,
+        rgba(25, 12, 14, 0.98),
+        rgba(5, 7, 10, 0.99)
+    );
+
+    border: 2px solid #991b1b;
+    border-radius: 4px;
+
+    box-shadow:
+        0 0 18px rgba(153, 27, 27, 0.35),
+        inset 0 0 18px rgba(127, 29, 29, 0.18);
+
+    color: #e5e7eb;
+    z-index: 20;
+}
+
+.hero-dialogue.zombie-dialogue .dialogue-name {
+    color: #ef4444;
+    font-family: "Press Start 2P", cursive;
+    font-size: 13px;
+    text-shadow: 2px 2px 0 #450a0a;
+}
+
+.hero-dialogue.zombie-dialogue p {
+    color: #e5e7eb;
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+    line-height: 2.2;
+}
+
+.hero-dialogue.zombie-dialogue #nextDialogueButton {
+    background: linear-gradient(to bottom, #991b1b, #450a0a);
+    border: 1px solid #dc2626;
+    border-radius: 3px;
+    color: #fff;
+    font-family: "Press Start 2P", cursive;
+    font-size: 9px;
+}
+
+.hero-dialogue.zombie-dialogue #nextDialogueButton:hover {
+    background: #b91c1c;
+    box-shadow: 0 0 12px rgba(220, 38, 38, 0.5);
+}
+
+
+/* =================================
+   SMILE WORLD - PLAYER PROFILE
+   COUNTRYSIDE VILLAGE THEME
+================================= */
+
+/* BLURRED VILLAGE BACKGROUND */
+body:has(#smileWorldScreen:not([hidden]))
+#profileScreen:not([hidden]) {
+    background: rgba(15, 25, 15, 0.25) !important;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    color: #e5e2cc !important;
+}
+
+/* PROFILE TITLE */
+body:has(#smileWorldScreen:not([hidden]))
+#profileScreen h2 {
+    background: linear-gradient(
+        145deg,
+        #526b50,
+        #354b3a
+    ) !important;
+
+    color: #f0d69a !important;
+    border: 3px solid #a88958 !important;
+    border-bottom: 1px solid #a88958 !important;
+
+    text-shadow: 1px 2px 3px #172719;
+}
+
+/* PROFILE INFORMATION */
+body:has(#smileWorldScreen:not([hidden]))
+#profileScreen .profile-info {
+    background: linear-gradient(
+        145deg,
+        #526b50,
+        #354b3a
+    ) !important;
+
+    border: 3px solid #a88958 !important;
+    border-top: none !important;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* PROFILE TEXT */
+body:has(#smileWorldScreen:not([hidden]))
+#profileScreen .profile-info p {
+    color: #e5e2cc !important;
+    border-color: rgba(168, 137, 88, 0.5) !important;
+}
+
+/* PROFILE VALUES */
+body:has(#smileWorldScreen:not([hidden]))
+#profileScreen .profile-info span {
+    color: #f0d69a !important;
+}
+
+/* BACK TO MENU BUTTON */
+body:has(#smileWorldScreen:not([hidden]))
+#profileScreen #backToMenuButton {
+    background: linear-gradient(
+        to bottom,
+        #718b55,
+        #435d3e
+    ) !important;
+
+    color: #ffffff !important;
+    border: 3px solid #a88958 !important;
+    border-top: none !important;
+}
+
+/* BUTTON HOVER */
+body:has(#smileWorldScreen:not([hidden]))
+#profileScreen #backToMenuButton:hover {
+    background: linear-gradient(
+        to bottom,
+        #8ba66b,
+        #526b50
+    ) !important;
+
+    color: #ffffff !important;
+    border-color: #e0c58c !important;
+}
+
+
+/* =================================
+   SMILE WORLD - PLAYER PROFILE POPUP
+================================= */
+
+#profileScreen.smile-menu:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+
+    min-height: 100vh;
+    width: 100%;
+
+    background: rgba(15, 25, 15, 0.25) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* PROFILE TITLE */
+#profileScreen.smile-menu h2 {
+    background: linear-gradient(
+        145deg,
+        #526b50,
+        #354b3a
+    ) !important;
+
+    color: #f0d69a !important;
+    border-color: #a88958 !important;
+}
+
+/* PROFILE INFORMATION */
+#profileScreen.smile-menu .profile-info {
+    background: linear-gradient(
+        145deg,
+        #526b50,
+        #354b3a
+    ) !important;
+
+    border-color: #a88958 !important;
+}
+
+/* PROFILE TEXT */
+#profileScreen.smile-menu .profile-info p {
+    color: #e5e2cc !important;
+    border-color: #a88958 !important;
+}
+
+#profileScreen.smile-menu .profile-info span {
+    color: #f0d69a !important;
+}
+
+/* BACK BUTTON */
+#profileScreen.smile-menu #backToMenuButton {
+    background: linear-gradient(
+        to bottom,
+        #718b55,
+        #435d3e
+    ) !important;
+
+    color: white !important;
+    border-color: #a88958 !important;
+}

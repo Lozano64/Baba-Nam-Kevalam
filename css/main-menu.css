@@ -1,0 +1,534 @@
+
+/* =================================
+   BABA NAM KEVALAM - MAIN MENU
+================================= */
+
+.main-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #b9aec2;
+}
+
+.main-menu[hidden] {
+    display: none !important;
+}
+
+
+.menu-background {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background-image: url("../img/main-menu-background.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    image-rendering: pixelated;
+}
+
+/* Distant mountain ranges */
+.menu-mountains {
+    position: absolute;
+    inset: 25% 0 0;
+    z-index: 1;
+    background: none;
+}
+
+.menu-mountains::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #a99b88;
+    clip-path: polygon(
+        0 55%, 12% 20%, 24% 52%,
+        39% 10%, 55% 55%, 70% 18%,
+        86% 54%, 100% 25%, 100% 100%, 0 100%
+    );
+}
+
+.menu-mountains::after {
+    content: "";
+    position: absolute;
+    inset: 15% 0 0;
+    background: #827766;
+    clip-path: polygon(
+        0 48%, 18% 18%, 34% 52%,
+        50% 22%, 68% 55%, 84% 15%,
+        100% 48%, 100% 100%, 0 100%
+    );
+}
+
+/* Soft pixel-art clouds */
+.menu-background::before {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background:
+        radial-gradient(ellipse, #f0dfc9 0 45%, transparent 47%)
+            8% 30% / 180px 65px no-repeat,
+        radial-gradient(ellipse, #f0dfc9 0 45%, transparent 47%)
+            48% 10% / 220px 75px no-repeat,
+        radial-gradient(ellipse, #f0dfc9 0 45%, transparent 47%)
+            85% 35% / 190px 65px no-repeat;
+    opacity: 0.75;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Rocky grassy ledge */
+.menu-background::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 17%;
+    background: linear-gradient(
+        to bottom,
+        #78804f 0 15%,
+        #625b43 16% 45%,
+        #473d32 46% 100%
+    );
+    clip-path: polygon(
+        0 12%, 12% 5%, 25% 14%,
+        40% 7%, 58% 16%, 75% 5%,
+        90% 13%, 100% 6%,
+        100% 100%, 0 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+/* CHARACTER AREA */
+
+.menu-characters {
+    position: absolute;
+    left: 5%;
+    bottom: 3%;
+    width: 38%;
+    height: 65%;
+    z-index: 3;
+}
+
+/* BOTH CHARACTERS */
+
+.menu-hero {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-position: 0 center;
+    image-rendering: pixelated;
+    transform-origin: bottom center;
+    will-change: background-position, transform;
+}
+
+/* BARAK */
+
+.menu-barak {
+    width: 230px;
+    height: 350px;
+    right: 0;
+    bottom: 5%;
+
+    background-image: url("../img/character/hero-idle.png");
+    background-size: 600% 100%;
+
+    animation:
+        menuBarakIdle 1.2s steps(5) infinite,
+        menuBarakFloat 3s ease-in-out infinite;
+}
+
+/* BASTE */
+
+.menu-baste {
+    width: 230px;
+    height: 350px;
+    left: 0;
+    bottom: 0;
+
+    background-image: url("../img/character/hero-idle2.png");
+    background-size: 600% 100%;
+
+    animation:
+        menuBasteIdle 1.2s steps(5) infinite,
+        menuBasteFloat 3.5s ease-in-out infinite;
+}
+
+/* IDLE SPRITE ANIMATIONS */
+
+@keyframes menuBarakIdle {
+    from { background-position: 0 center; }
+    to { background-position: 100% center; }
+}
+
+@keyframes menuBasteIdle {
+    from { background-position: 0 center; }
+    to { background-position: 100% center; }
+}
+
+/* SUBTLE MOVEMENT */
+
+@keyframes menuBarakFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes menuBasteFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* LOGO */
+
+.menu-logo {
+    position: absolute;
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(48%, 700px);
+    z-index: 4;
+}
+
+.menu-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* MENU BUTTONS */
+
+.menu-buttons {
+    position: absolute;
+    right: 7%;
+    top: 39%;
+    width: min(32%, 520px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 5;
+}
+
+.menu-buttons button {
+    min-height: 65px;
+    padding: 12px 20px;
+
+    color: #f9e6c5;
+    background: linear-gradient(
+        #704333,
+        #47291f
+    );
+
+    border: 4px solid #dba45b;
+    outline: 2px solid #281812;
+    border-radius: 12px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(14px, 1.5vw, 23px);
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.menu-buttons button:hover {
+    background: linear-gradient(#986044, #68402c);
+    transform: translateX(-6px);
+    box-shadow: 0 0 15px rgba(255, 205, 125, 0.5);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .menu-characters {
+        left: 0;
+        width: 48%;
+        height: 48%;
+    }
+
+    .menu-hero {
+        width: 110px;
+        height: 180px;
+    }
+
+    .menu-logo {
+        width: 75%;
+        top: 5%;
+    }
+
+    .menu-buttons {
+        right: 4%;
+        top: 38%;
+        width: 43%;
+        gap: 8px;
+    }
+
+    .menu-buttons button {
+        min-height: 45px;
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+
+.main-menu #playerWelcome {
+    position: absolute;
+    top: 36%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff0d2;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    text-shadow: 2px 2px #47291f;
+    z-index: 5;
+    white-space: nowrap;
+}
+
+
+/* Decorative leafy branches */
+.menu-tree {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.menu-tree::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 42%;
+    background:
+        radial-gradient(ellipse, #596b3c 0 45%, transparent 48%)
+            2% 5% / 150px 90px no-repeat,
+        radial-gradient(ellipse, #71834b 0 45%, transparent 48%)
+            9% 15% / 170px 100px no-repeat,
+        radial-gradient(ellipse, #596b3c 0 45%, transparent 48%)
+            98% 5% / 150px 90px no-repeat,
+        radial-gradient(ellipse, #71834b 0 45%, transparent 48%)
+            91% 15% / 170px 100px no-repeat;
+}
+
+.menu-tree::after {
+    content: "";
+    position: absolute;
+    bottom: 16%;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background:
+        radial-gradient(ellipse, #a1a65e 0 40%, transparent 45%)
+            5% 50% / 45px 25px no-repeat,
+        radial-gradient(ellipse, #a1a65e 0 40%, transparent 45%)
+            25% 50% / 55px 25px no-repeat,
+        radial-gradient(ellipse, #a1a65e 0 40%, transparent 45%)
+            75% 50% / 55px 25px no-repeat,
+        radial-gradient(ellipse, #a1a65e 0 40%, transparent 45%)
+            95% 50% / 45px 25px no-repeat;
+}
+
+/* REMOVE OLD CSS BACKGROUND DECORATIONS */
+.menu-mountains,
+.menu-tree {
+    display: none !important;
+}
+
+.menu-background::before,
+.menu-background::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* FULL-SCREEN MAIN MENU */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.main-menu {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: hidden;
+}
+
+.menu-background {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+
+/* CINEMATIC LOGIN-MATCHED MAIN MENU */
+
+.menu-background {
+    background-color: #111116;
+    background-image:
+        linear-gradient(
+            rgba(12, 12, 19, 0.48),
+            rgba(20, 13, 13, 0.58)
+        ),
+        url("../img/main-menu-background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Dark cinematic overlay */
+.menu-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse at 50% 75%,
+            rgba(113, 57, 32, 0.24),
+            transparent 65%
+        );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Keep game elements above overlay */
+.menu-logo,
+.menu-characters,
+.menu-buttons,
+#playerWelcome {
+    z-index: 5;
+}
+
+/* Welcome text */
+.main-menu #playerWelcome {
+    color: #d9bd82;
+    text-shadow: 0 2px 5px #000;
+}
+
+/* Elegant dark buttons */
+.menu-buttons button {
+    color: #e7cc91;
+    background: linear-gradient(
+        145deg,
+        #292522,
+        #171619
+    );
+    border: 2px solid #a47b42;
+    outline: 1px solid #4d3824;
+    border-radius: 7px;
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.45),
+        inset 0 1px rgba(255, 220, 150, 0.12);
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+}
+
+.menu-buttons button:hover {
+    background: linear-gradient(
+        145deg,
+        #493324,
+        #29201b
+    );
+    border-color: #e0b96f;
+    color: #fff0c5;
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px rgba(190, 137, 67, 0.3);
+}
+
+/* Warm glow behind the characters */
+.menu-characters::before {
+    content: "";
+    position: absolute;
+    width: 110%;
+    height: 90%;
+    left: -5%;
+    bottom: 0;
+    background: radial-gradient(
+        ellipse,
+        rgba(173, 100, 48, 0.38),
+        transparent 70%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Golden logo glow */
+.menu-logo {
+    filter: drop-shadow(0 0 8px rgba(218, 158, 72, 0.45));
+}
+
+/* Softer character outlines */
+.menu-hero {
+    filter: drop-shadow(0 0 5px rgba(211, 143, 66, 0.25));
+}
+
+.menu-logo {
+    position: absolute;
+    top: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    text-align: center;
+    z-index: 5;
+}
+
+.menu-logo h1 {
+    color: #e8c77e;
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 4vw, 65px);
+    line-height: 1.1;
+    margin: 0;
+    text-shadow: 2px 3px 4px #21140f;
+}
+
+.menu-logo p {
+    color: #d9bd82;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    margin-top: 12px;
+}
+
+/* Welcome message positioning */
+.main-menu #playerWelcome {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
+    width: max-content;
+
+    color: #e8c77e;
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.5vw, 21px);
+    font-weight: normal;
+    letter-spacing: 1px;
+
+    text-align: center;
+    text-shadow: 0 2px 5px #21140f;
+    z-index: 6;
+}

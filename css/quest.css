@@ -1,0 +1,454 @@
+
+/* =================================
+   SMILE WORLD - QUEST JOURNAL
+   COUNTRYSIDE VILLAGE THEME
+================================= */
+
+/* QUEST JOURNAL POPUP */
+#questPanelContent:not([hidden]) {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: calc(100% - 40px);
+    max-width: 650px;
+    max-height: 80vh;
+
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 25px;
+    margin: 0;
+    z-index: 950;
+
+    background: linear-gradient(
+        145deg,
+        #526b50,
+        #354b3a
+    ) !important;
+
+    border: 3px solid #a88958;
+    border-radius: 12px;
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+/* BLURRED VILLAGE BACKGROUND */
+#questPanelContent:not([hidden])::before {
+    content: "";
+    position: fixed;
+    inset: -100vh -100vw;
+    z-index: -1;
+
+    background: rgba(15, 25, 15, 0.25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    pointer-events: none;
+}
+
+/* QUEST TITLE */
+#questPanelContent h3 {
+    text-align: center;
+    color: #f0d69a;
+    font-size: 23px;
+    letter-spacing: 3px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+
+    border-bottom: 1px solid #a88958;
+}
+
+/* QUEST LIST */
+#questList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #e5e2cc;
+}
+
+/* QUEST CARD */
+.quest-item {
+    padding: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #435d46,
+        #293e30
+    );
+
+    border: 1px solid #a88958;
+    border-left: 5px solid #a88958;
+    border-radius: 7px;
+
+    color: #e5e2cc;
+}
+
+/* QUEST HEADER */
+.quest-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.quest-card-header h4 {
+    margin: 0;
+    color: #f0d69a;
+    font-size: 18px;
+}
+
+/* QUEST DESCRIPTION */
+.quest-item p {
+    margin: 6px 0;
+    color: #e5e2cc;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.quest-item strong {
+    color: #f0d69a;
+}
+
+/* STATUS BADGES */
+.quest-status-badge {
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ACTIVE QUEST */
+.quest-item.quest-active {
+    border-left-color: #d9b75e;
+    background: linear-gradient(145deg, #526044, #35432f);
+}
+
+.quest-status-badge.active {
+    color: #fff0bd;
+    background: #596b3e;
+    border: 1px solid #d9b75e;
+}
+
+/* COMPLETED QUEST */
+.quest-item.quest-completed {
+    border-left-color: #83bd86;
+    background: linear-gradient(145deg, #365b43, #293e30);
+}
+
+.quest-item.quest-completed .quest-card-header h4 {
+    color: #a8d9a5;
+}
+
+.quest-status-badge.completed {
+    color: #d6f0d1;
+    background: #31583b;
+    border: 1px solid #83bd86;
+}
+
+/* LOCKED QUEST */
+.quest-item.quest-locked {
+    border-left-color: #9ba69b;
+    background: linear-gradient(145deg, #39483e, #29352e);
+}
+
+.quest-item.quest-locked .quest-card-header h4 {
+    color: #c3cbbd;
+}
+
+.quest-status-badge.locked {
+    color: #d5d9ce;
+    background: #465348;
+    border: 1px solid #9ba69b;
+}
+
+/* OBJECTIVE */
+.quest-objective {
+    margin-top: 12px;
+    padding: 10px;
+
+    background: rgba(15, 25, 15, 0.35);
+    border: 1px solid rgba(168, 137, 88, 0.4);
+    border-radius: 5px;
+}
+
+.quest-objective strong {
+    color: #f0d69a;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* REWARD */
+.quest-reward {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 12px;
+    padding: 10px;
+
+    background: rgba(15, 25, 15, 0.35);
+    border: 1px solid rgba(168, 137, 88, 0.4);
+    border-radius: 5px;
+}
+
+.quest-reward strong {
+    color: #f0d69a;
+}
+
+.quest-reward span {
+    color: #e5c77d;
+    font-weight: bold;
+}
+
+/* QUEST BUTTONS */
+#questPanelContent button {
+    background: linear-gradient(
+        to bottom,
+        #718b55,
+        #435d3e
+    );
+
+    color: #ffffff;
+    border: 2px solid #a88958;
+    border-radius: 6px;
+
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#questPanelContent button:hover {
+    background: linear-gradient(
+        to bottom,
+        #8ba66b,
+        #526b50
+    );
+
+    border-color: #e0c58c;
+}
+
+/* CLOSE BUTTON */
+#closeQuestJournalButton {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+
+    margin: 15px auto 20px;
+    padding: 11px 16px;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#closeQuestJournalButton:active {
+    transform: scale(0.97);
+}
+
+/* HIDE BOTTOM QUEST BUTTON */
+#questToggleButton {
+    display: none;
+}
+
+.quest-panel {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    #questPanelContent:not([hidden]) {
+        width: calc(100% - 24px);
+        max-height: 85vh;
+        padding: 18px;
+    }
+
+    .quest-card-header h4 {
+        font-size: 15px;
+    }
+
+    .quest-item p {
+        font-size: 13px;
+    }
+}
+
+
+/* =================================
+   QUEST JOURNAL - VISUAL FIX
+================================= */
+
+/* BLUR THE ENTIRE BACKGROUND */
+body:has(#questPanelContent:not([hidden]))::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 949;
+
+    background: rgba(15, 25, 15, 0.25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    pointer-events: none;
+}
+
+/* KEEP QUEST JOURNAL ABOVE THE BLUR */
+#questPanelContent:not([hidden]) {
+    z-index: 950 !important;
+}
+
+/* FIX QUEST CARDS */
+#questPanelContent .quest-item {
+    background: linear-gradient(
+        145deg,
+        #435d46,
+        #293e30
+    ) !important;
+
+    border: 1px solid #a88958 !important;
+    border-left: 5px solid #a88958 !important;
+    color: #e5e2cc !important;
+}
+
+/* QUEST CARD TITLES */
+#questPanelContent .quest-card-header h4 {
+    color: #f0d69a !important;
+}
+
+/* QUEST DESCRIPTIONS */
+#questPanelContent .quest-item p {
+    color: #e5e2cc !important;
+}
+
+/* OBJECTIVE AND REWARD */
+#questPanelContent .quest-objective,
+#questPanelContent .quest-reward {
+    background: rgba(20, 35, 25, 0.75) !important;
+    border: 1px solid #a88958 !important;
+}
+
+#questPanelContent .quest-objective strong,
+#questPanelContent .quest-reward strong {
+    color: #f0d69a !important;
+}
+
+#questPanelContent .quest-reward span {
+    color: #e5c77d !important;
+}
+
+/* ACTIVE QUEST */
+#questPanelContent .quest-item.quest-active {
+    background: linear-gradient(145deg, #526044, #35432f) !important;
+}
+
+/* COMPLETED QUEST */
+#questPanelContent .quest-item.quest-completed {
+    background: linear-gradient(145deg, #365b43, #293e30) !important;
+}
+
+/* LOCKED QUEST */
+#questPanelContent .quest-item.quest-locked {
+    background: linear-gradient(145deg, #39483e, #29352e) !important;
+}
+
+/* =================================
+   FIRST ADVENTURE COMPLETED POPUP
+================================= */
+
+.quest-complete-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.quest-complete-popup[hidden] {
+    display: none;
+}
+
+.quest-complete-content {
+    width: 90%;
+    max-width: 430px;
+    padding: 30px;
+    text-align: center;
+    color: #f3e4c8;
+    font-family: Georgia, serif;
+    background: linear-gradient(145deg, #422640, #24172b);
+    border: 4px solid #c69a50;
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(198, 154, 80, 0.6);
+    animation: questPopupAppear 0.35s ease-out;
+}
+
+.quest-complete-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.quest-complete-content h2 {
+    color: #f5d28a;
+    font-size: 30px;
+    text-shadow: 0 0 12px #c69a50;
+    margin: 10px 0;
+}
+
+.quest-complete-content h3 {
+    color: #f5d28a;
+    letter-spacing: 2px;
+}
+
+.quest-complete-content p {
+    font-size: 17px;
+}
+
+.quest-reward {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    margin: 15px 0;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #c69a50;
+    border-radius: 10px;
+    color: #ffdc75;
+    font-size: 25px;
+}
+
+.quest-complete-content button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    background: linear-gradient(to bottom, #80552e, #50351e);
+    color: #f3e4c8;
+    border: 2px solid #c69a50;
+    border-radius: 7px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quest-complete-content button:hover {
+    background: linear-gradient(to bottom, #a47740, #684526);
+}
+
+@keyframes questPopupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

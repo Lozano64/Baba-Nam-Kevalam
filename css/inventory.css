@@ -1,0 +1,582 @@
+
+/* =================================
+   BABA NAM KEVALAM - INVENTORY
+================================= */
+
+.inventory-panel {
+    width: 100%;
+    max-width: 400px;
+    margin: 25px auto;
+    padding: 20px;
+
+    background: linear-gradient(
+        145deg,
+        #252a35,
+        #171b24
+    );
+
+    border: 2px solid #8b6b35;
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 15px #00000060,
+        inset 0 0 15px #d4a64a10;
+}
+
+/* INVENTORY TITLE */
+.inventory-panel h3 {
+    color: #fbbf24;
+    text-align: center;
+
+    font-family: Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+/* INVENTORY LIST */
+.inventory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* EMPTY INVENTORY */
+.empty-inventory {
+    color: #94a3b8;
+    text-align: center;
+    font-size: 14px;
+    padding: 20px;
+}
+
+/* ITEM CARD */
+.inventory-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #374151,
+        #252d3a
+    );
+
+    border: 1px solid #80643c;
+    border-radius: 7px;
+
+    color: #e5e7eb;
+
+    transition: 0.2s ease;
+}
+
+.inventory-item:hover {
+    border-color: #fbbf24;
+    box-shadow: 0 0 10px #fbbf2425;
+}
+
+/* ITEM INFORMATION */
+.item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+/* ITEM NAME */
+.item-name {
+    color: #f5d28a;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    margin: 0;
+}
+
+/* ITEM DESCRIPTION */
+.item-description {
+    color: #b8bdc8;
+
+    font-size: 12px;
+    line-height: 1.4;
+
+    margin: 0;
+}
+
+/* ITEM QUANTITY */
+.item-quantity {
+    align-self: flex-start;
+
+    padding: 3px 8px;
+
+    background: #171b24;
+
+    border: 1px solid #8b6b35;
+    border-radius: 4px;
+
+    color: #fbbf24;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* USE BUTTON */
+.item-use-button {
+    flex-shrink: 0;
+
+    padding: 8px 14px;
+
+    background: linear-gradient(
+        to bottom,
+        #98743b,
+        #63451f
+    );
+
+    color: #ffffff;
+
+    border: 1px solid #fbbf24;
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.item-use-button:hover {
+    background: #f59e0b;
+    color: #111827;
+    transform: scale(1.05);
+}
+
+.item-use-button:active {
+    transform: scale(0.97);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+    .inventory-panel {
+        padding: 15px;
+    }
+
+    .inventory-item {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .item-name {
+        font-size: 14px;
+    }
+
+    .item-description {
+        font-size: 11px;
+    }
+
+    .item-use-button {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ITEM ICON */
+.item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    background: #171b24;
+
+    border: 1px solid #8b6b35;
+    border-radius: 6px;
+
+    font-size: 23px;
+}
+
+
+/* =================================
+   ITEM DETAILS POPUP
+================================= */
+
+.item-details-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+}
+
+.item-details-popup[hidden] {
+    display: none;
+}
+
+/* POPUP CONTENT */
+.item-details-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 380px;
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #30303a,
+        #171b24
+    );
+
+    border: 2px solid #b38a45;
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 25px #000000aa,
+        inset 0 0 20px #d4a64a12;
+}
+
+/* CLOSE BUTTON */
+.close-item-details {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+
+    width: 30px;
+    height: 30px;
+
+    background: #642b25;
+    color: #ffffff;
+
+    border: 1px solid #d6a45c;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+/* ITEM ICON */
+.details-item-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+/* ITEM NAME */
+.item-details-content h2 {
+    color: #f5d28a;
+
+    font-family: Georgia, serif;
+    font-size: 23px;
+
+    margin-bottom: 15px;
+}
+
+/* DESCRIPTION */
+#detailsItemDescription {
+    color: #c4c4cc;
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+/* QUANTITY AND EFFECT */
+.item-details-content p {
+    color: #e5e7eb;
+    font-size: 14px;
+
+    margin: 10px 0;
+}
+
+#detailsItemQuantity,
+#detailsItemEffect {
+    color: #fbbf24;
+}
+
+/* USE ITEM BUTTON */
+#detailsUseButton {
+    width: 100%;
+
+    margin-top: 20px;
+    padding: 12px;
+
+    background: linear-gradient(
+        to bottom,
+        #98743b,
+        #63451f
+    );
+
+    color: #ffffff;
+
+    border: 1px solid #fbbf24;
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+#detailsUseButton:hover {
+    background: #f59e0b;
+    color: #111827;
+}
+
+#detailsUseButton[hidden] {
+    display: none;
+}
+
+/* =================================
+   CENTERED INVENTORY POPUP
+================================= */
+
+#inventoryScreen:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    padding: 25px;
+    box-sizing: border-box;
+
+    background: rgba(5, 8, 18, 0.85);
+    backdrop-filter: blur(5px);
+
+    overflow-y: auto;
+}
+
+#inventoryScreen .inventory-panel,
+#inventoryScreen .equipment-panel {
+    width: 100%;
+    max-width: 400px;
+    max-height: 85vh;
+    box-sizing: border-box;
+
+    margin: 0;
+    overflow-y: auto;
+}
+
+/* EQUIPMENT PANEL DESIGN */
+#inventoryScreen .equipment-panel {
+    padding: 25px 20px;
+
+    background: linear-gradient(145deg, #252a35, #171b24);
+    border: 2px solid #8b6b35;
+    border-radius: 10px;
+
+    box-shadow: 0 0 20px #00000080;
+}
+
+/* ANCIENT RUINS INVENTORY THEME */
+#inventoryScreen.ancient-ruins-menu:not([hidden]) {
+    background: rgba(35, 22, 14, 0.92);
+}
+
+#inventoryScreen.ancient-ruins-menu .equipment-panel {
+    background: linear-gradient(145deg, #60452d, #302116);
+    border-color: #c69a50;
+    box-shadow: 0 0 20px #c69a5060;
+}
+
+/* =================================
+   CASTLE INTERIOR INVENTORY THEME
+================================= */
+
+#inventoryScreen.castle-menu:not([hidden]) {
+    background: rgba(25, 10, 25, 0.94);
+}
+
+#inventoryScreen.castle-menu .inventory-panel,
+#inventoryScreen.castle-menu .equipment-panel {
+    background: linear-gradient(
+        145deg,
+        #51263f,
+        #25152d
+    );
+
+    border: 2px solid #d4af37;
+
+    box-shadow:
+        0 0 20px #d4af3760,
+        inset 0 0 15px #d4af3715;
+}
+
+#inventoryScreen.castle-menu .inventory-panel h3 {
+    color: #f5d28a;
+}
+
+#inventoryScreen.castle-menu .inventory-item {
+    background: linear-gradient(
+        135deg,
+        #71364e,
+        #38213b
+    );
+
+    border-color: #c9a34e;
+    color: #fff0d5;
+}
+
+#inventoryScreen.castle-menu .item-name {
+    color: #f5d28a;
+}
+
+#inventoryScreen.castle-menu .item-description {
+    color: #dfcbd8;
+}
+
+#inventoryScreen.castle-menu .item-quantity,
+#inventoryScreen.castle-menu .item-icon {
+    background: #29172f;
+    border-color: #d4af37;
+    color: #f5d28a;
+}
+
+#inventoryScreen.castle-menu .item-use-button {
+    background: linear-gradient(
+        to bottom,
+        #a43d50,
+        #64263d
+    );
+
+    border-color: #d4af37;
+    color: #fff0d5;
+}
+
+/* MOBILE LAYOUT */
+@media (max-width: 750px) {
+    #inventoryScreen:not([hidden]) {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 20px 12px;
+    }
+
+    #inventoryScreen .inventory-panel,
+    #inventoryScreen .equipment-panel {
+        max-width: 450px;
+        flex-shrink: 0;
+    }
+}
+
+/* =================================
+   KING'S KINGDOM INVENTORY THEME
+================================= */
+
+#inventoryScreen.kingdom-menu:not([hidden]) {
+    background: rgba(35, 27, 48, 0.92);
+}
+
+#inventoryScreen.kingdom-menu .inventory-panel,
+#inventoryScreen.kingdom-menu .equipment-panel {
+    background: linear-gradient(
+        145deg,
+        #55445f,
+        #29243b
+    );
+
+    border: 2px solid #d6ad65;
+
+    box-shadow:
+        0 0 20px #d6ad6540,
+        inset 0 0 15px #c9a4d015;
+}
+
+#inventoryScreen.kingdom-menu .inventory-panel h3 {
+    color: #f5d28a;
+}
+
+#inventoryScreen.kingdom-menu .inventory-item {
+    background: linear-gradient(
+        135deg,
+        #756080,
+        #40364f
+    );
+
+    border-color: #b89567;
+    color: #fff0d5;
+}
+
+#inventoryScreen.kingdom-menu .item-name {
+    color: #ffe0a3;
+}
+
+#inventoryScreen.kingdom-menu .item-description {
+    color: #ded0e5;
+}
+
+#inventoryScreen.kingdom-menu .item-quantity {
+    background: #30243c;
+    border-color: #d6ad65;
+    color: #ffe0a3;
+}
+
+#inventoryScreen.kingdom-menu .item-icon {
+    background: #30243c;
+    border-color: #d6ad65;
+}
+
+#inventoryScreen.kingdom-menu .item-use-button {
+    background: linear-gradient(
+        to bottom,
+        #963f55,
+        #64283f
+    );
+
+    border-color: #e8bd70;
+    color: #fff0d5;
+}
+
+#inventoryScreen.kingdom-menu .item-use-button:hover {
+    background: #d6ad65;
+    color: #30243c;
+}
+
+/* KING'S KINGDOM CLOSE INVENTORY BUTTON */
+#closeInventoryButton {
+    padding: 9px 16px;
+
+    background: linear-gradient(
+        to bottom,
+        #963f55,
+        #64283f
+    );
+
+    color: #fff0d5;
+
+    border: 2px solid #d6ad65;
+    border-radius: 6px;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#closeInventoryButton:hover {
+    background: #d6ad65;
+    color: #30243c;
+    transform: scale(1.05);
+}

@@ -1,0 +1,233 @@
+/* =================================
+   ANCIENT RUINS - MAIN SCREEN
+================================= */
+
+.ancient-ruins-screen {
+    isolation: isolate;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #21170f;
+    color: #f3e4c8;
+    font-family: Georgia, serif;
+}
+
+.ancient-ruins-screen h1 {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: #f5d28a;
+    text-shadow: 0 0 12px #c69a50;
+    letter-spacing: 4px;
+}
+
+.ancient-ruins-world {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: none !important;
+}
+
+.ancient-ruins-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            rgba(10, 20, 15, 0.15),
+            rgba(10, 20, 15, 0.25)
+        ),
+        url("../img/background/ancient-ruins-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+/* Ancient Ruins Buttons */
+
+.ancient-ruins-screen button {
+    position: relative;
+    z-index: 5;
+    padding: 12px 20px;
+    background: linear-gradient(to bottom, #80552e, #50351e);
+    color: #f3e4c8;
+    border: 2px solid #c69a50;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ancient-ruins-screen button:hover {
+    background: linear-gradient(to bottom, #a47740, #684526);
+}
+
+#exitAncientRuinsButton {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+#ancientRuinsMenuButton {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+#findAncientClueButton {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+}
+
+/* FIX: FULL-SCREEN ANCIENT RUINS BACKGROUND */
+
+#ancientRuinsScreen .ancient-ruins-world {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#ancientRuinsScreen .ancient-ruins-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            rgba(20, 12, 7, 0.15),
+            rgba(20, 12, 7, 0.25)
+        ),
+        url("../img/background/ancient-ruins-bg.png")
+        center / cover no-repeat;
+
+    opacity: 1;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* =================================
+   ANCIENT RUINS - GAME WORLD FIX
+================================= */
+
+/* HIDE DEFAULT BACKGROUND INSIDE ANCIENT RUINS */
+#ancientRuinsScreen #gameWorld .game-world-background {
+    display: none !important;
+}
+
+.ancient-ruins-world #gameWorld {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    background: transparent !important;
+    z-index: 3;
+}
+
+.ancient-ruins-world #gameWorld .game-character {
+    z-index: 2;
+}
+
+#ancientRuinsScreen .ancient-ruins-background {
+    background-image: url("../img/background/ancient-ruins-bg.png") !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    z-index: 1 !important;
+}
+
+#ancientRuinsScreen .ancient-ruins-world {
+    background: transparent !important;
+}
+
+/* ANCIENT RUINS CLUE POPUP */
+.ancient-clue-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.ancient-clue-popup[hidden] {
+    display: none;
+}
+
+.ancient-clue-content {
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #60452d, #302116);
+    border: 3px solid #c69a50;
+    border-radius: 10px;
+    box-shadow: 0 0 30px #c69a5080;
+    color: #f3e4c8;
+    font-family: Georgia, serif;
+}
+
+.ancient-clue-content h2 {
+    color: #f5d28a;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #c69a50;
+}
+
+/* ROYAL SEAL LOGO */
+.royal-seal-logo {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    padding: 8px;
+    margin: 18px auto;
+    box-sizing: border-box;
+
+    background: linear-gradient(145deg, #39243d, #24172b);
+    border: 2px solid #c69a50;
+    border-radius: 12px;
+
+    box-shadow: 0 0 18px rgba(198, 154, 80, 0.45);
+}
+
+.ancient-clue-content p {
+    line-height: 1.7;
+    white-space: pre-line;
+    margin: 20px 0;
+}
+
+.ancient-clue-content button {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: linear-gradient(to bottom, #80552e, #50351e);
+    color: #f3e4c8;
+    border: 2px solid #c69a50;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+}

@@ -1,0 +1,233 @@
+
+/* =================================
+   BABA NAM KEVALAM
+   MEDIEVAL FANTASY LEVEL UP POPUP
+================================= */
+
+.level-up-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(5, 7, 12, 0.85);
+    backdrop-filter: blur(7px);
+
+    animation: popupFadeIn 0.3s ease;
+}
+
+.level-up-popup[hidden] {
+    display: none !important;
+}
+
+/* POPUP CONTENT */
+
+.level-up-content {
+    position: relative;
+
+    width: 90%;
+    max-width: 420px;
+
+    padding: 35px 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(42, 38, 35, 0.98),
+            rgba(18, 19, 25, 0.99)
+        );
+
+    border: 3px solid #bd9551;
+    border-radius: 8px;
+
+    text-align: center;
+
+    box-shadow:
+        0 0 35px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(218, 165, 75, 0.2),
+        inset 0 0 25px rgba(180, 120, 45, 0.08);
+
+    animation: popupAppear 0.4s ease;
+}
+
+/* LEVEL UP TITLE */
+
+.level-up-content h2 {
+    color: #e7c47c;
+
+    font-family: Georgia, serif;
+    font-size: 34px;
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 2px 3px #000,
+        0 0 15px rgba(218, 165, 75, 0.4);
+}
+
+/* NEW LEVEL */
+
+.new-level {
+    color: #f4dfb0;
+
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+#newLevel {
+    color: #e7c47c;
+    text-shadow: 0 0 10px rgba(218, 165, 75, 0.35);
+}
+
+/* LEVEL MESSAGE */
+
+.level-message {
+    color: #c9bba4;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    margin-bottom: 25px;
+}
+
+/* LEVEL BONUSES */
+
+.level-bonuses {
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(55, 48, 40, 0.85),
+            rgba(25, 25, 29, 0.9)
+        );
+
+    border: 1px solid #80613a;
+    border-radius: 6px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        inset 0 0 15px rgba(180, 120, 45, 0.06);
+}
+
+.level-bonuses p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #f0dfc0;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    margin: 12px 0;
+}
+
+.level-bonuses span {
+    color: #86d6a0;
+    font-weight: bold;
+}
+
+/* CONTINUE BUTTON */
+
+#closeLevelUp {
+    width: 100%;
+    padding: 14px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #8e3829,
+            #542019
+        );
+
+    border: 2px solid #bd9551;
+    border-radius: 4px;
+
+    color: #f4dfb0;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-shadow: 0 1px 2px #000;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#closeLevelUp:hover {
+    background:
+        linear-gradient(
+            to bottom,
+            #b34b32,
+            #742b20
+        );
+
+    border-color: #f0c77c;
+
+    box-shadow:
+        0 0 18px rgba(218, 145, 68, 0.35);
+
+    transform: translateY(-2px);
+}
+
+#closeLevelUp:active {
+    transform: scale(0.98);
+}
+
+/* ANIMATIONS */
+
+@keyframes popupFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+    .level-up-content {
+        padding: 28px 20px;
+    }
+
+    .level-up-content h2 {
+        font-size: 28px;
+    }
+
+    .new-level {
+        font-size: 22px;
+    }
+
+    .level-bonuses p {
+        font-size: 14px;
+    }
+}
+

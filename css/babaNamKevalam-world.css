@@ -1,0 +1,128 @@
+
+/* =================================
+   BABA NAM KEVALAM WORLD
+================================= */
+
+.baba-nam-kevalam-screen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #173d25;
+}
+
+.baba-world-title {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: #fff4c2;
+    text-shadow: 2px 3px 5px #18351c;
+    text-align: center;
+}
+
+#babaWorldMenuButton,
+#exitBabaWorldButton {
+    position: absolute;
+    z-index: 10;
+    top: 20px;
+}
+
+#babaWorldMenuButton {
+    right: 20px;
+}
+
+#exitBabaWorldButton {
+    left: 20px;
+}
+
+.baba-world {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    overflow: hidden;
+}
+
+.baba-world-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("../img/background/baba-nam-kevalam-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+
+
+/* =================================
+   BABA MASTER NPC
+================================= */
+
+.baba-master-npc {
+    position: absolute;
+    width: 125px;
+    height: 233px;
+    left: 10%;
+    bottom: 30%;
+
+    background-image: url("../img/character/babanam-master.png");
+    background-repeat: no-repeat;
+    background-size: 750px 233px;
+    background-position: 0 0;
+
+    image-rendering: pixelated;
+    z-index: 1;
+
+    animation: babaMasterIdle 1.8s steps(6, end) infinite;
+}
+
+@keyframes babaMasterIdle {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -750px 0;
+    }
+}
+
+/* BABA WORLD - REMOVE GAME WORLD PANEL */
+
+/* HIDE KINGDOM BACKGROUND INSIDE BABA WORLD */
+.baba-world #gameWorld .game-world-background {
+    display: none !important;
+}
+
+/* HIDE KINGDOM GUARD IN BABA WORLD */
+.baba-world #kingdomGuard {
+    display: none !important;
+}
+
+.baba-world #gameWorld {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    overflow: hidden;
+    z-index: 3;
+}
+
+/* POSITION PLAYER AT THE BOTTOM IN BABA WORLD */
+.baba-world #gameWorld .game-character {
+    bottom: 0 !important;
+    z-index: 2;
+}

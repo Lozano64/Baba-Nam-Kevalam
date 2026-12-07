@@ -1,0 +1,928 @@
+
+/* =================================
+   BABA NAM KEVALAM
+   MEDIEVAL FANTASY MAIN MENU
+================================= */
+
+.main-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 75%,
+            rgba(133, 65, 24, 0.35),
+            transparent 45%
+        ),
+        linear-gradient(
+            to bottom,
+            #090b13,
+            #171722 45%,
+            #241b18 100%
+        );
+}
+
+/* CASTLE ATMOSPHERE */
+
+.main-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 15% 45%,
+            rgba(255, 133, 35, 0.15),
+            transparent 18%
+        ),
+        radial-gradient(
+            circle at 85% 45%,
+            rgba(255, 133, 35, 0.15),
+            transparent 18%
+        );
+
+    pointer-events: none;
+}
+
+/* MENU CONTENT */
+
+.menu-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 560px;
+
+    padding: 40px 35px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(42, 38, 35, 0.97),
+            rgba(18, 19, 25, 0.98)
+        );
+
+    border: 2px solid #80613a;
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.8),
+        inset 0 0 25px rgba(180, 120, 45, 0.08);
+}
+
+/* SUBTITLE */
+
+.game-subtitle {
+    color: #b78c4b;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+/* GAME TITLE */
+
+.menu-content h1 {
+    color: #e7c47c;
+
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 44px);
+
+    letter-spacing: 2px;
+    line-height: 1.3;
+
+    margin-bottom: 18px;
+
+    text-shadow:
+        0 2px 3px #000,
+        0 0 15px rgba(218, 165, 75, 0.35);
+}
+
+/* DESCRIPTION */
+
+.menu-description {
+    color: #d6bd91;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+/* MENU BUTTONS */
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.menu-buttons button {
+    width: 100%;
+    max-width: 320px;
+
+    padding: 14px 18px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #8e3829,
+            #542019
+        );
+
+    border: 2px solid #bd9551;
+    border-radius: 4px;
+
+    color: #f4dfb0;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-shadow: 0 1px 2px #000;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu-buttons button:hover:not(:disabled) {
+    background:
+        linear-gradient(
+            to bottom,
+            #b34b32,
+            #742b20
+        );
+
+    border-color: #f0c77c;
+
+    box-shadow:
+        0 0 18px rgba(218, 145, 68, 0.35);
+
+    transform: translateY(-2px);
+}
+
+.menu-buttons button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.menu-buttons button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* FOOTER */
+
+.menu-footer {
+    margin-top: 28px;
+
+    color: #887d6d;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+    .menu-content {
+        padding: 32px 22px;
+    }
+
+    .game-subtitle {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .menu-content h1 {
+        font-size: 30px;
+    }
+
+    .menu-description {
+        font-size: 14px;
+    }
+
+    .menu-buttons button {
+        max-width: 100%;
+    }
+}
+
+/* =================================
+   IN-GAME MENU
+================================= */
+
+#gameMenuButton {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    padding: 12px 20px;
+    background: #4b3425;
+    color: #f5d78e;
+    border: 2px solid #d6ad60;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.game-menu-panel {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    z-index: 200;
+    width: 220px;
+    padding: 20px;
+    background: #2b211b;
+    border: 3px solid #d6ad60;
+    text-align: center;
+}
+
+.game-menu-panel h2 {
+    color: #f5d78e;
+    margin-bottom: 15px;
+}
+
+.game-menu-panel button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    background: #60452e;
+    color: white;
+    border: 1px solid #d6ad60;
+    cursor: pointer;
+}
+
+.game-menu-panel button:hover,
+#gameMenuButton:hover {
+    background: #80603d;
+}
+
+/* FANTASY MENU BUTTON - TOP RIGHT */
+#gameMenuButton,
+#kingdomMenuButton {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    left: auto;
+    z-index: 1000;
+
+    padding: 12px 24px;
+    background: linear-gradient(180deg, #75502d, #392719);
+    color: #ffdf91;
+
+    border: 3px solid #d6ad60;
+    border-radius: 8px;
+
+    font-family: Georgia, serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease;
+}
+
+#gameMenuButton:hover,
+#kingdomMenuButton:hover {
+    background: linear-gradient(180deg, #a8783d, #604126);
+    color: #fff2c7;
+    border-color: #ffe3a0;
+    transform: translateY(-2px);
+}
+
+/* KEEP GAME MENU HIDDEN WHEN CLOSED */
+#gameMenuPanel[hidden] {
+    display: none !important;
+}
+
+/* ZOMBIE LAND MENU THEME */
+.game-menu-panel.zombie-menu {
+    background: #151b18;
+    border: 3px solid #71806a;
+    box-shadow:
+        0 0 15px rgba(100, 150, 90, 0.25),
+        inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.game-menu-panel.zombie-menu h2 {
+    color: #b4c49b;
+    text-shadow: 0 0 8px #71806a;
+}
+
+.game-menu-panel.zombie-menu button {
+    background: #292f29;
+    color: #d5d9c9;
+    border: 1px solid #71806a;
+}
+
+.game-menu-panel.zombie-menu button:hover {
+    background: #46513e;
+    border-color: #a6bb83;
+}
+
+/* =================================
+   SMILE WORLD MENU THEME
+================================= */
+
+.game-menu-panel.smile-menu {
+    background: linear-gradient(
+        145deg,
+        #fef3c7,
+        #fde68a
+    );
+
+    border: 3px solid #92400e;
+
+    box-shadow:
+        0 0 18px rgba(250, 204, 21, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.game-menu-panel.smile-menu h2 {
+    color: #78350f;
+    text-shadow: 0 0 8px #facc15;
+}
+
+.game-menu-panel.smile-menu button {
+    background: #facc15;
+    color: #78350f;
+    border: 2px solid #92400e;
+    border-radius: 8px;
+}
+
+.game-menu-panel.smile-menu button:hover {
+    background: #fde68a;
+    border-color: #78350f;
+    transform: scale(1.03);
+}
+
+/* ZOMBIE LAND - PLAYER STATUS */
+#playerStatusPopup.zombie-menu {
+    background: rgba(5, 12, 9, 0.92);
+    border: 2px solid #71806a;
+    box-shadow: 0 0 20px rgba(100, 150, 90, 0.35);
+}
+
+#playerStatusPopup.zombie-menu .player-status {
+    background: #1b241d;
+    border: 2px solid #71806a;
+    color: #d5d9c9;
+}
+
+#playerStatusPopup.zombie-menu h3 {
+    color: #b4c49b;
+    text-shadow: 0 0 8px #71806a;
+}
+
+#playerStatusPopup.zombie-menu .status-item {
+    color: #d5d9c9;
+    border-bottom: 1px solid #46513e;
+}
+
+#playerStatusPopup.zombie-menu button {
+    background: #292f29;
+    color: #d5d9c9;
+    border: 1px solid #71806a;
+}
+
+#playerStatusPopup.zombie-menu button:hover {
+    background: #46513e;
+    border-color: #a6bb83;
+}
+
+/* ZOMBIE LAND - PLAYER LEVEL */
+#playerLevelPopup.zombie-menu {
+    background: rgba(5, 12, 9, 0.92);
+    border: 2px solid #71806a;
+    box-shadow: 0 0 20px rgba(100, 150, 90, 0.35);
+}
+
+#playerLevelPopup.zombie-menu .level-panel {
+    background: #1b241d;
+    border: 2px solid #71806a;
+    color: #d5d9c9;
+}
+
+#playerLevelPopup.zombie-menu h3 {
+    color: #b4c49b;
+    text-shadow: 0 0 8px #71806a;
+}
+
+#playerLevelPopup.zombie-menu .level-info,
+#playerLevelPopup.zombie-menu .xp-info {
+    color: #d5d9c9;
+}
+
+#playerLevelPopup.zombie-menu .xp-bar {
+    background: #090f0b;
+    border: 1px solid #71806a;
+}
+
+#playerLevelPopup.zombie-menu .xp-progress {
+    background: linear-gradient(90deg, #465d38, #a6bb83);
+}
+
+#playerLevelPopup.zombie-menu button {
+    background: #292f29;
+    color: #d5d9c9;
+    border: 1px solid #71806a;
+}
+
+#playerLevelPopup.zombie-menu button:hover {
+    background: #46513e;
+    border-color: #a6bb83;
+}
+
+/* ZOMBIE LAND - INVENTORY */
+#inventoryScreen.zombie-menu .inventory-panel,
+#inventoryScreen.zombie-menu .equipment-panel {
+    background: #1b241d;
+    border: 2px solid #71806a;
+    box-shadow: 0 0 18px rgba(100, 150, 90, 0.25);
+    color: #d5d9c9;
+}
+
+#inventoryScreen.zombie-menu h3 {
+    color: #b4c49b;
+    text-shadow: 0 0 8px #71806a;
+}
+
+#inventoryScreen.zombie-menu .inventory-list {
+    background: #111812;
+    border: 1px solid #46513e;
+    color: #d5d9c9;
+}
+
+#inventoryScreen.zombie-menu .empty-inventory {
+    color: #9ba68f;
+}
+
+#inventoryScreen.zombie-menu .equipment-slot {
+    background: #252e25;
+    border: 1px solid #596b50;
+    color: #d5d9c9;
+}
+
+#inventoryScreen.zombie-menu .equipment-slot-info {
+    color: #d5d9c9;
+}
+
+#inventoryScreen.zombie-menu button {
+    background: #292f29;
+    color: #d5d9c9;
+    border: 1px solid #71806a;
+}
+
+#inventoryScreen.zombie-menu button:hover {
+    background: #46513e;
+    border-color: #a6bb83;
+}
+
+/* ZOMBIE LAND - QUEST JOURNAL */
+#questPanelContent.zombie-menu {
+    background: #1b241d;
+    border: 2px solid #71806a;
+    box-shadow:
+        0 0 18px rgba(100, 150, 90, 0.3),
+        inset 0 0 15px rgba(0, 0, 0, 0.6);
+    color: #d5d9c9;
+}
+
+#questPanelContent.zombie-menu h3 {
+    color: #b4c49b;
+    text-shadow: 0 0 8px #71806a;
+}
+
+#questPanelContent.zombie-menu #questList {
+    color: #d5d9c9;
+}
+
+#questPanelContent.zombie-menu #questList p {
+    color: #aab79e;
+}
+
+#questPanelContent.zombie-menu button {
+    background: #292f29;
+    color: #d5d9c9;
+    border: 1px solid #71806a;
+}
+
+#questPanelContent.zombie-menu button:hover {
+    background: #46513e;
+    border-color: #a6bb83;
+}
+
+/* ZOMBIE LAND - PLAYER PROFILE */
+#profileScreen.zombie-menu {
+    background: #151b18;
+    border: 2px solid #71806a;
+    box-shadow: 0 0 20px rgba(100, 150, 90, 0.3);
+    color: #d5d9c9;
+}
+
+#profileScreen.zombie-menu h2 {
+    color: #b4c49b;
+    text-shadow: 0 0 8px #71806a;
+}
+
+#profileScreen.zombie-menu .profile-info {
+    background: #1b241d;
+    border: 1px solid #596b50;
+    color: #d5d9c9;
+}
+
+#profileScreen.zombie-menu .profile-info span {
+    color: #b4c49b;
+}
+
+#profileScreen.zombie-menu button {
+    background: #292f29;
+    color: #d5d9c9;
+    border: 1px solid #71806a;
+}
+
+#profileScreen.zombie-menu button:hover {
+    background: #46513e;
+    border-color: #a6bb83;
+}
+
+
+/* =================================
+   SMILE WORLD - PLAYER STATUS
+================================= */
+
+#playerStatusPopup.smile-menu {
+    background: rgba(254, 243, 199, 0.96);
+    border: 3px solid #92400e;
+
+    box-shadow:
+        0 0 20px rgba(250, 204, 21, 0.4),
+        inset 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+#playerStatusPopup.smile-menu .player-status {
+    background: #fef3c7;
+    border: 2px solid #92400e;
+    color: #78350f;
+}
+
+#playerStatusPopup.smile-menu h3 {
+    color: #78350f;
+    text-shadow: 0 0 8px #facc15;
+}
+
+#playerStatusPopup.smile-menu .status-item {
+    color: #78350f;
+    border-bottom: 1px solid #d97706;
+}
+
+#playerStatusPopup.smile-menu button {
+    background: #facc15;
+    color: #78350f;
+    border: 3px solid #92400e;
+    border-radius: 8px;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+}
+
+#playerStatusPopup.smile-menu button:hover {
+    background: #fde68a;
+    border-color: #78350f;
+    transform: scale(1.05);
+}
+
+
+/* =================================
+   SMILE WORLD - PLAYER LEVEL
+================================= */
+
+#playerLevelPopup.smile-menu {
+    background: rgba(254, 243, 199, 0.96);
+    border: 3px solid #92400e;
+
+    box-shadow:
+        0 0 20px rgba(250, 204, 21, 0.4),
+        inset 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+#playerLevelPopup.smile-menu .level-panel {
+    background: #fef3c7;
+    border: 2px solid #92400e;
+    color: #78350f;
+}
+
+#playerLevelPopup.smile-menu h3 {
+    color: #78350f;
+    text-shadow: 0 0 8px #facc15;
+}
+
+#playerLevelPopup.smile-menu .level-info,
+#playerLevelPopup.smile-menu .xp-info {
+    color: #78350f;
+}
+
+#playerLevelPopup.smile-menu .xp-bar {
+    background: #fde68a;
+    border: 1px solid #92400e;
+}
+
+#playerLevelPopup.smile-menu .xp-progress {
+    background: linear-gradient(
+        90deg,
+        #facc15,
+        #d97706
+    );
+}
+
+#playerLevelPopup.smile-menu button {
+    background: #facc15;
+    color: #78350f;
+    border: 3px solid #92400e;
+    border-radius: 8px;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+}
+
+#playerLevelPopup.smile-menu button:hover {
+    background: #fde68a;
+    border-color: #78350f;
+    transform: scale(1.05);
+}
+
+
+/* =================================
+   SMILE WORLD - INVENTORY
+================================= */
+
+#inventoryScreen.smile-menu .inventory-panel,
+#inventoryScreen.smile-menu .equipment-panel {
+    background: #fef3c7;
+    border: 3px solid #92400e;
+
+    box-shadow:
+        0 0 18px rgba(250, 204, 21, 0.4),
+        inset 0 0 15px rgba(255, 255, 255, 0.5);
+
+    color: #78350f;
+}
+
+#inventoryScreen.smile-menu h3 {
+    color: #78350f;
+    text-shadow: 0 0 8px #facc15;
+}
+
+#inventoryScreen.smile-menu .inventory-list {
+    background: #fffbeb;
+    border: 2px solid #d97706;
+    color: #78350f;
+}
+
+#inventoryScreen.smile-menu .empty-inventory {
+    color: #92400e;
+}
+
+#inventoryScreen.smile-menu .equipment-slot {
+    background: #fde68a;
+    border: 2px solid #92400e;
+    color: #78350f;
+}
+
+#inventoryScreen.smile-menu .equipment-slot-info {
+    color: #78350f;
+}
+
+#inventoryScreen.smile-menu button {
+    background: #facc15;
+    color: #78350f;
+    border: 3px solid #92400e;
+    border-radius: 8px;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+}
+
+#inventoryScreen.smile-menu button:hover {
+    background: #fde68a;
+    border-color: #78350f;
+    transform: scale(1.05);
+}
+
+
+/* =================================
+   SMILE WORLD - QUEST JOURNAL
+================================= */
+
+#questPanelContent.smile-menu {
+    background: #fef3c7;
+    border: 3px solid #92400e;
+
+    box-shadow:
+        0 0 18px rgba(250, 204, 21, 0.4),
+        inset 0 0 15px rgba(255, 255, 255, 0.5);
+
+    color: #78350f;
+}
+
+#questPanelContent.smile-menu h3 {
+    color: #78350f;
+    text-shadow: 0 0 8px #facc15;
+}
+
+#questPanelContent.smile-menu #questList {
+    color: #78350f;
+}
+
+#questPanelContent.smile-menu #questList p {
+    color: #92400e;
+}
+
+#questPanelContent.smile-menu button {
+    background: #facc15;
+    color: #78350f;
+
+    border: 3px solid #92400e;
+    border-radius: 8px;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+}
+
+#questPanelContent.smile-menu button:hover {
+    background: #fde68a;
+    border-color: #78350f;
+    transform: scale(1.05);
+}
+
+
+
+/* =================================
+   SMILE WORLD - PLAYER PROFILE
+================================= */
+
+#profileScreen.smile-menu {
+    background: #fef3c7;
+    border: 3px solid #92400e;
+
+    box-shadow:
+        0 0 20px rgba(250, 204, 21, 0.4),
+        inset 0 0 15px rgba(255, 255, 255, 0.5);
+
+    color: #78350f;
+}
+
+#profileScreen.smile-menu h2 {
+    color: #78350f;
+    text-shadow: 0 0 8px #facc15;
+}
+
+#profileScreen.smile-menu .profile-info {
+    background: #fffbeb;
+    border: 2px solid #92400e;
+    color: #78350f;
+}
+
+#profileScreen.smile-menu .profile-info span {
+    color: #92400e;
+}
+
+#profileScreen.smile-menu button {
+    background: #facc15;
+    color: #78350f;
+
+    border: 3px solid #92400e;
+    border-radius: 8px;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+}
+
+#profileScreen.smile-menu button:hover {
+    background: #fde68a;
+    border-color: #78350f;
+    transform: scale(1.05);
+}
+
+/* =================================
+   SMILE WORLD QUEST THEME
+================================= */
+
+#questPanelContent.smile-menu {
+    background: linear-gradient(145deg, #fef3c7, #fde68a);
+    border: 3px solid #92400e;
+    color: #78350f;
+}
+
+#questPanelContent.smile-menu h3 {
+    color: #78350f;
+    text-shadow: 0 0 8px #facc15;
+}
+
+#questPanelContent.smile-menu .quest-item {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 2px solid #92400e;
+    border-left: 5px solid #d97706;
+}
+
+#questPanelContent.smile-menu .quest-item h4 {
+    color: #78350f;
+}
+
+#questPanelContent.smile-menu .quest-item p {
+    color: #92400e;
+}
+
+#questPanelContent.smile-menu .quest-item strong {
+    color: #78350f;
+}
+
+#questPanelContent.smile-menu .quest-objective,
+#questPanelContent.smile-menu .quest-reward {
+    background: #fde68a;
+    border: 1px solid #d97706;
+}
+
+#questPanelContent.smile-menu .quest-status-badge {
+    background: #facc15;
+    color: #78350f;
+    border: 1px solid #92400e;
+}
+
+#questPanelContent.smile-menu button {
+    background: #facc15;
+    color: #78350f;
+    border: 3px solid #92400e;
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+}
+
+#questPanelContent.smile-menu button:hover {
+    background: #fde68a;
+}
+
+/* =================================
+   SMILE WORLD - QUEST STATUS
+================================= */
+
+#questPanelContent.smile-menu .quest-status-badge.active {
+    background: #facc15;
+    color: #78350f;
+    border: 2px solid #92400e;
+}
+
+#questPanelContent.smile-menu .quest-status-badge.completed {
+    background: #d97706;
+    color: #fffbeb;
+    border: 2px solid #92400e;
+}
+
+#questPanelContent.smile-menu .quest-status-badge.locked {
+    background: #d6c5a0;
+    color: #78350f;
+    border: 2px solid #92400e;
+}
+
+/* COMPLETE QUEST BUTTON */
+
+#questPanelContent.smile-menu .quest-item button {
+    background: #facc15;
+    color: #78350f;
+    border: 3px solid #92400e;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#questPanelContent.smile-menu .quest-item button:hover {
+    background: #fde68a;
+    transform: scale(1.05);
+}
+
+#questPanelContent.smile-menu .quest-item button:active {
+    transform: scale(0.97);
+}

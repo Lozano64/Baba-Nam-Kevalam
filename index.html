@@ -1,0 +1,1077 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Baba Nam Kevalam - Fantasy RPG</title>
+
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/inventory.css">
+    <link rel="stylesheet" href="css/story.css">
+    <link rel="stylesheet" href="css/equipment.css">
+    <link rel="stylesheet" href="css/level.css">
+    <link rel="stylesheet" href="css/level-popup.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/character-system.css">
+    <link rel="stylesheet" href="css/quest.css">
+    <link rel="stylesheet" href="css/kingdom.css">
+    <link rel="stylesheet" href="css/zombie-land.css">
+    <link rel="stylesheet" href="css/smileWorld.css">
+    <link rel="stylesheet" href="css/ancient-ruins.css">
+    <link rel="stylesheet" href="css/babaNamKevalam-world.css">
+    <link rel="stylesheet" href="css/final-ending.css">
+    <link rel="stylesheet" href="css/main-menu.css">
+
+</head>
+
+<body>
+
+    <!-- =================================
+         LOGIN SCREEN
+    ================================== -->
+
+    <main id="loginScreen" class="login-screen">
+
+        <div class="login-content">
+
+            <div class="login-logo">
+                <p class="logo-subtitle">THE LEGEND BEGINS</p>
+                <h1>BABA NAM KEVALAM</h1>
+                <p class="logo-description">
+                    A Fantasy RPG Adventure
+                </p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+
+                <label for="username">Name</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    ENTER THE KINGDOM
+                </button>
+
+                <p id="loginMessage" class="login-message"></p>
+
+            </form>
+
+            <p class="login-footer">
+                Your destiny awaits beyond the gates.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- =================================
+         MAIN MENU
+    ================================== -->
+
+    
+<main class="main-menu" hidden>
+
+    <div class="menu-background">
+
+        <div class="menu-tree"></div>
+        <div class="menu-mountains"></div>
+
+        <!-- CHARACTER DISPLAY -->
+        <div class="menu-characters">
+
+            <!-- BARAK -->
+            <div class="menu-hero menu-barak"
+                 aria-label="Barak"></div>
+
+            <!-- BASTE -->
+            <div class="menu-hero menu-baste"
+                 aria-label="Baste"></div>
+
+        </div>
+
+        <!-- GAME LOGO -->
+        <div class="menu-logo">
+    <h1>BABA NAM<br>KEVALAM</h1>
+</div>
+
+        <p id="playerWelcome">Welcome, Adventurer!</p>
+
+        <!-- MENU BUTTONS -->
+        <div class="menu-buttons">
+
+            <button id="startButton">▶ START GAME</button>
+
+            <button id="continueButton">📖 LOAD GAME</button>
+
+            <button id="settingsButton">⚙ SETTINGS</button>
+
+            <button id="profileButton">♟ PLAYER PROFILE</button>
+
+            <button id="logoutButton">↪ EXIT</button>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- CHARACTER SELECTION SCREEN -->
+<main id="characterSelectionScreen" class="character-selection-screen" hidden>
+
+    <div class="character-selection-content">
+
+        <h1>CHOOSE YOUR CHARACTER</h1>
+        <p>Select the hero who will begin this adventure.</p>
+
+        <div class="character-selection-options">
+
+            <div class="character-option" id="barakOption">
+                <div class="character-preview barak-preview"></div>
+                <h2>BARAK</h2>
+                <button type="button" id="selectBarakButton">
+                    SELECT BARAK
+                </button>
+            </div>
+
+            <div class="character-option" id="basteOption">
+                <div class="character-preview baste-preview"></div>
+                <h2>BASTE</h2>
+                <button type="button" id="selectBasteButton">
+                    SELECT BASTE
+                </button>
+            </div>
+
+        </div>
+
+        <button type="button" id="confirmCharacterButton" disabled>
+            CONFIRM CHARACTER
+        </button>
+
+        <button type="button" id="backToMainMenuFromSelection">
+            BACK
+        </button>
+
+    </div>
+
+</main>
+
+<main id="adventureIntroScreen"
+      class="adventure-intro-screen"
+      hidden>
+
+    <!-- ANIMATED ATMOSPHERE -->
+    <div class="intro-atmosphere">
+
+        <div class="fog fog-one"></div>
+        <div class="fog fog-two"></div>
+
+        <div class="fireflies">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+    <!-- CHAPTER TITLE -->
+    <div class="adventure-intro-content chapter-title">
+
+        <p class="intro-subtitle">CHAPTER 1</p>
+
+        <h1>THE BEGINNING</h1>
+
+        <p class="intro-description">
+            A new journey begins...
+        </p>
+
+    </div>
+
+</main>
+
+
+
+        <!-- PLAYER PROFILE SCREEN -->
+    <main id="profileScreen" class="profile-screen" hidden>
+
+        <h2>PLAYER PROFILE</h2>
+
+        <div class="profile-info">
+            <p>Username: <span id="profileUsername">Adventurer</span></p>
+            <p>Level: <span id="profileLevel">1</span></p>
+            <p>Total XP: <span id="profileXP">0</span></p>
+            <p>Health: <span id="profileHealth">100</span></p>
+            <p>Strength: <span id="profileStrength">10</span></p>
+            <p>Defense: <span id="profileDefense">5</span></p>
+        </div>
+
+        <button id="backToMenuButton">BACK TO MENU</button>
+
+    </main>
+
+
+<!-- SETTINGS SCREEN -->
+<main id="settingsScreen" class="settings-screen" hidden>
+
+    <div class="settings-container">
+
+        <h2>GAME SETTINGS</h2>
+
+        <!-- SOUND EFFECTS -->
+        <div class="settings-option">
+            <label for="soundVolume">Sound Effects Volume</label>
+            <input
+                type="range"
+                id="soundVolume"
+                min="0"
+                max="100"
+                value="80"
+            >
+            <span id="soundVolumeValue">80%</span>
+        </div>
+
+        <!-- MUTE -->
+        <div class="settings-option">
+            <label for="muteAudio">Mute All Audio</label>
+            <input type="checkbox" id="muteAudio">
+        </div>
+
+        <!-- FULLSCREEN -->
+        <div class="settings-option">
+            <label for="fullscreenToggle">Fullscreen Mode</label>
+            <input type="checkbox" id="fullscreenToggle">
+        </div>
+
+        <button id="backFromSettings">
+            BACK TO MAIN MENU
+        </button>
+
+    </div>
+
+</main>
+
+
+
+    <!-- =================================
+         STORY SCREEN
+    ================================== -->
+
+    <main id="storyScreen" class="story-screen" hidden>
+        <section class="story-container">
+
+            <!-- IN-GAME MENU BUTTON -->
+            <button id="gameMenuButton" type="button">☰ MENU</button>
+
+            <p class="story-chapter">CHAPTER 1</p>
+            <h2>The Beginning</h2>
+
+            <!-- TWO-CHARACTER GAME WORLD -->
+            <div id="gameWorld" class="game-world">
+                <div class="game-world-background"></div>
+                
+
+                <div
+                    id="characterOne"
+                    class="game-character character-one active-character"
+                    aria-label="Character One"
+                ></div>
+
+                <div
+                    id="characterTwo"
+                    class="game-character character-two companion-character"
+                    aria-label="Character Two"
+                ></div>
+
+                <!-- KINGDOM GUARD NPC -->
+                <div
+                    id="kingdomGuard"
+                    class="npc-character"
+                    aria-label="Kingdom Guard"
+                    hidden
+                >
+                    <img
+                        id="kingdomGuardSprite"
+                        src="img/character/guard/guard-idle-01.png"
+                        alt="Kingdom Guard"
+                    >
+                </div>
+
+            </div>
+
+            <!-- STORY TEXT -->
+            <p id="storyText">Your adventure is about to begin...</p>
+
+            <!-- STORY CHOICES -->
+            <div id="storyChoices" class="story-choices"></div>
+
+            <!-- SAVE GAME BUTTON -->
+            <button id="saveGameButton">SAVE GAME</button>
+
+            <!-- QUEST SYSTEM -->
+            <div class="quest-panel">
+                <button id="questToggleButton" type="button">
+                    📜 QUEST JOURNAL
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+      <div id="questPanelContent" class="quest-popup" hidden>
+                <h3>QUEST JOURNAL</h3>
+
+                <button id="closeQuestJournalButton" type="button">
+                    ✕ CLOSE
+                </button>
+
+                <div id="questList">
+                    <p>Loading quests...</p>
+                </div>
+            </div>
+
+    <!-- =================================
+         SHARED INVENTORY AND EQUIPMENT
+         Accessible from different game areas
+    ================================== -->
+
+    <section id="inventoryScreen" class="inventory-screen" hidden>
+        <div class="inventory-panel">
+            <h3>INVENTORY</h3>
+
+            <button id="closeInventoryButton" type="button">
+                CLOSE INVENTORY
+            </button>
+
+            <div id="inventoryList" class="inventory-list">
+                <p class="empty-inventory">Your inventory is empty.</p>
+            </div>
+        </div>
+
+        <div class="equipment-panel">
+            <h3>EQUIPMENT</h3>
+
+            <!-- WEAPON SLOT -->
+            <div class="equipment-slot">
+                <div class="equipment-slot-info">
+                    <span>Weapon:</span>
+                    <span id="equippedWeapon">None</span>
+                </div>
+
+                <button id="unequipWeaponButton" class="unequip-button" hidden>
+                    UNEQUIP
+                </button>
+            </div>
+
+            <!-- ARMOR SLOT -->
+            <div class="equipment-slot">
+                <div class="equipment-slot-info">
+                    <span>Armor:</span>
+                    <span id="equippedArmor">None</span>
+                </div>
+
+                <button id="unequipArmorButton" class="unequip-button" hidden>
+                    UNEQUIP
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- IN-GAME MENU PANEL -->
+<div id="gameMenuPanel" class="game-menu-panel" hidden>
+    <h2>GAME MENU</h2>
+
+    <button id="menuStatusButton" type="button">
+        PLAYER STATUS
+    </button>
+
+    <button id="menuLevelButton" type="button">
+        PLAYER LEVEL
+    </button>
+
+    <button id="menuInventoryButton" type="button">INVENTORY</button>
+    <button id="menuQuestsButton" type="button">QUEST JOURNAL</button>
+    <button id="menuProfileButton" type="button">PLAYER PROFILE</button>
+    <button id="closeGameMenuButton" type="button">CLOSE MENU</button>
+</div>
+
+<!-- PLAYER STATUS POPUP -->
+<div id="playerStatusPopup" class="stats-popup" hidden>
+    <div class="player-status">
+        <h3>PLAYER STATUS</h3>
+
+        <div class="status-item">
+            <span>Health:</span>
+            <span id="playerHealth">100 / 100</span>
+        </div>
+
+        <div class="status-item">
+            <span>Strength:</span>
+            <span id="playerStrength">10</span>
+        </div>
+
+        <div class="status-item">
+            <span>Defense:</span>
+            <span id="playerDefense">5</span>
+        </div>
+
+        <div class="status-item">
+            <span>Chapter:</span>
+            <span id="playerChapter">1</span>
+        </div>
+
+        <button id="closePlayerStatusButton" type="button">
+            CLOSE
+        </button>
+    </div>
+</div>
+
+<!-- PLAYER LEVEL POPUP -->
+<div id="playerLevelPopup" class="stats-popup" hidden>
+    <div class="level-panel">
+        <h3>PLAYER LEVEL</h3>
+
+        <div class="level-info">
+            <span>Level:</span>
+            <span id="playerLevel">1</span>
+        </div>
+
+        <div class="xp-info">
+            <span>Experience:</span>
+            <span id="playerXP">0 / 100 XP</span>
+        </div>
+
+        <div class="xp-bar">
+            <div id="xpProgress" class="xp-progress"></div>
+        </div>
+
+        <button id="closePlayerLevelButton" type="button">
+            CLOSE
+        </button>
+    </div>
+</div>
+
+    <!-- =================================
+         KING'S KINGDOM SCREEN
+    ================================== -->
+    <main id="kingdomScreen" class="kingdom-screen" hidden>
+        <h1 class="kingdom-title">KING'S KINGDOM</h1>
+
+        <button id="kingdomMenuButton" type="button">☰ MENU</button>
+
+        <button id="kingdomSaveGameButton" type="button">
+    SAVE GAME
+</button>
+
+        <div class="kingdom-world">
+
+            <button id="enterZombieLandButton" type="button" hidden>
+    ENTER ZOMBIE LAND
+</button>
+            
+            <div id="kingdomCollisionLayer" aria-hidden="true"></div>
+
+            <!-- SECRET FOREST PATH -->
+<div
+    id="secretPathEntrance"
+    aria-label="Hidden Forest Path"
+></div>
+
+            <!-- ZOMBIE LAND PORTAL -->
+            <div class="kingdom-portal">
+                <div class="portal-ring"></div>
+                <div class="portal-vortex"></div>
+            </div>
+
+            <div id="alexNPC" class="alex-npc" aria-label="Alex - The King"></div>
+
+            <button id="enterCastleButton" type="button">
+                ENTER CASTLE
+            </button>
+
+            <button id="talkToAlexButton" type="button">
+                TALK TO ALEX
+            </button>
+
+<button id="enterAncientRuinsButton" type="button">
+    ENTER ANCIENT RUINS
+</button>
+
+<button id="enterSmileWorldButton" type="button">
+    ENTER SMILE WORLD
+</button>
+
+<!-- SMILE WORLD ENTRANCE -->
+<div id="smileWorldEntrance" aria-label="Entrance to Smile World">
+    <span>SMILE WORLD</span>
+</div>
+
+        </div>
+    </main>
+
+    <!-- =================================
+         CASTLE INTERIOR SCREEN
+    ================================== -->
+    <main id="castleInteriorScreen" class="castle-interior-screen" hidden>
+
+        <div class="alex-interact-hint">
+    CLICK TO INTERACT
+</div>
+
+        <div
+            id="alexCastleNPC"
+            class="alex-npc castle-alex-npc"
+            aria-label="Alex - The King"
+        ></div>
+
+        <button id="inspectThroneButton" type="button">
+            INSPECT THRONE
+        </button>
+
+        <button id="exitCastleButton" type="button">
+            EXIT CASTLE
+        </button>
+
+        <button id="castleMenuButton" type="button">
+    ☰ MENU
+</button>
+    </main>
+
+    <!-- =================================
+     ZOMBIE LAND SCREEN
+================================== -->
+<main id="zombieLandScreen" class="zombie-land-screen" hidden>
+
+    <h1 class="zombie-land-title">ZOMBIE LAND</h1>
+
+    <button id="zombieMenuButton" type="button">
+        ☰ MENU
+    </button>
+
+    <button id="exitZombieLandButton" type="button">
+    RETURN TO KINGDOM
+</button>
+
+    <div class="zombie-world">
+    <div class="zombie-world-background"></div>
+
+    <!-- ANDREW BOSS HEALTH BAR -->
+<div class="andrew-boss-health-container">
+
+    <h2>ANDREW - THE BOSS</h2>
+
+    <div class="andrew-boss-health-bar">
+        <div id="andrewBossHealthFill"></div>
+    </div>
+
+    <p id="andrewBossHealthText">100 / 100</p>
+
+</div>
+
+<div id="andrewZombieBoss" class="andrew-zombie-boss" aria-label="Andrew - The Boss"></div>
+
+<!-- ANDREW DEFEATED MESSAGE -->
+<div id="andrewDefeatedMessage" class="andrew-defeated-message" hidden>
+    <h1>ANDREW DEFEATED!</h1>
+    <p>YOU HAVE DEFEATED THE BOSS!</p>
+</div>
+
+</div>
+
+</main>
+
+<!-- =================================
+     SMILE WORLD
+================================== -->
+
+<main id="smileWorldScreen" class="smile-world-screen" hidden>
+
+    <h1 class="smile-world-title">SMILE WORLD</h1>
+
+    <button id="smileMenuButton" type="button">
+        ☰ MENU
+    </button>
+
+    <button id="exitSmileWorldButton" type="button">
+        RETURN TO KINGDOM
+    </button>
+
+    <div class="smile-world">
+
+        <div class="smile-world-background"></div>
+
+        <button id="smileWorldMenuButton" type="button">
+    ☰ MENU
+</button>
+
+        <!-- TIN - SMILE NPC -->
+        <div
+            id="tinSmileNPC"
+            class="tin-smile-npc"
+            aria-label="Tin - Smile">
+        </div>
+
+        <div id="talkToTinHint" hidden>
+    [E] TALK TO TIN
+</div>
+
+<!-- TIN'S PUZZLE PANEL -->
+<div id="tinPuzzlePanel" class="tin-puzzle-panel" hidden>
+
+    <h2>TIN'S PUZZLE</h2>
+
+    <p id="tinPuzzleQuestion">Question will appear here.</p>
+
+    <div id="tinPuzzleAnswers" class="tin-puzzle-answers"></div>
+
+    <p id="tinPuzzleFeedback"></p>
+
+    <p id="tinPuzzleProgress">QUESTION 1 / 3</p>
+    
+    <button id="closeTinPuzzleButton" type="button">
+    CLOSE PUZZLE
+    </button>
+
+    <button id="enterBabaWorldButton" type="button">
+    ENTER BABA NAM KEVALAM WORLD
+</button>
+
+</div>
+
+    </div>
+
+</main>
+
+<!-- ANCIENT RUINS -->
+<main id="ancientRuinsScreen" class="ancient-ruins-screen" hidden>
+
+    <h1>ANCIENT RUINS</h1>
+
+    <button id="exitAncientRuinsButton" type="button">
+        RETURN TO KINGDOM
+    </button>
+
+    <button id="ancientRuinsMenuButton" type="button">
+    ☰ MENU
+</button>
+
+    <div class="ancient-ruins-world">
+
+    <div class="ancient-ruins-background"></div>
+
+    <div id="ancientRuinsContent">
+        <button id="findAncientClueButton" type="button">
+            FIND ANCIENT CLUE
+        </button>
+    </div>
+
+</div>
+
+</main>
+
+<!-- =================================
+     BABA NAM KEVALAM WORLD
+================================== -->
+
+<main id="babaNamKevalamScreen"
+      class="baba-nam-kevalam-screen"
+      hidden>
+
+    <h1 class="baba-world-title">
+        BABA NAM KEVALAM WORLD
+    </h1>
+
+    <button id="babaWorldMenuButton" type="button">
+        ☰ MENU
+    </button>
+
+    <button id="exitBabaWorldButton" type="button">
+        RETURN TO SMILE WORLD
+    </button>
+
+    <div class="baba-world">
+
+    <div class="baba-world-background"></div>
+
+    <!-- BABA NAM KEVALAM NPC -->
+    <div
+        id="babaMasterNPC"
+        class="baba-master-npc"
+        aria-label="Baba Nam Kevalam Guide">
+    </div>
+
+</div>
+
+</main>
+
+<!-- FINAL ENDING SCREEN -->
+<main id="finalEndingScreen" class="final-ending-screen" hidden>
+
+    <div class="ending-overlay">
+
+        <h1 id="endingTitle">THE END</h1>
+
+        <h2>BABA NAM KEVALAM</h2>
+
+        <p id="endingMessage">
+            Your journey has come to an end,
+            but the message of love will live forever.
+        </p>
+
+        <p class="ending-credit">
+            A JOURNEY OF COURAGE, FRIENDSHIP, AND DISCOVERY
+        </p>
+
+        <button id="returnToMainMenuButton" type="button">
+            RETURN TO MAIN MENU
+        </button>
+
+    </div>
+
+</main>
+
+<!-- BABA MASTER NPC DIALOGUE -->
+<div class="hero-dialogue" id="babaMasterDialogue" style="display: none;">
+
+    <div class="dialogue-name">Baba Master</div>
+
+    <p id="babaMasterDialogueText">
+        Welcome, traveler. I have been waiting for you.
+    </p>
+
+    <button type="button" id="nextBabaDialogueButton">
+        NEXT ▶
+    </button>
+
+</div>
+
+<!-- ANCIENT RUINS CLUE POPUP -->
+<div id="ancientCluePopup" class="ancient-clue-popup" hidden>
+    <div class="ancient-clue-content">
+        <h2>ANCIENT CLUE DISCOVERED</h2>
+
+        <p>
+        Barak and Baste discovered an ancient inscription
+        hidden within the forgotten ruins.
+
+        The inscription speaks of a mysterious sound
+        known as "Baba Nam Kevalam."
+
+        It reveals that three people hold the knowledge
+        needed to uncover its true mystery.
+
+        Alex, the King of the Kingdom.
+        Andrew, the Boss of Zombie Land.
+        Tin, the guide of Smile World.
+
+        Their stories hold the answers.
+        Your journey is only beginning.
+        </p>
+
+        <button id="claimAncientClueButton" type="button">
+            CLAIM ANCIENT CLUE
+        </button>
+
+        <button id="closeAncientClueButton" type="button">
+            CLOSE
+        </button>
+    </div>
+</div>
+
+<!-- FIRST ADVENTURE COMPLETED POPUP -->
+<div id="firstAdventureCompletePopup" class="quest-complete-popup" hidden>
+    <div class="quest-complete-content">
+
+        <div class="quest-complete-icon">🏆</div>
+
+        <h2>QUEST COMPLETED!</h2>
+
+        <h3>FIRST ADVENTURE</h3>
+
+        <p>You received your reward!</p>
+
+        <div class="quest-reward">
+            <span>⭐</span>
+            <strong>+50 XP</strong>
+        </div>
+
+        <button id="closeFirstAdventurePopup" type="button">
+            CONTINUE
+        </button>
+
+    </div>
+</div>
+
+<!-- ANCIENT CLUE LOCKED POPUP -->
+<div id="ancientClueLockedPopup" class="quest-complete-popup" hidden>
+    <div class="quest-complete-content">
+        <div class="quest-complete-icon">🔒</div>
+        <h2>AREA LOCKED!</h2>
+        <h3>ANCIENT CLUE REQUIRED</h3>
+        <p>You must discover and claim the Ancient Clue first.</p>
+
+        <button id="closeAncientClueLockedPopup" type="button">
+            CONTINUE
+        </button>
+    </div>
+</div>
+
+<!-- NO SAVED GAME POPUP -->
+<div id="noSavedGamePopup" class="quest-complete-popup" hidden>
+    <div class="quest-complete-content">
+        <div class="quest-complete-icon">📜</div>
+        <h2>NO SAVED GAME!</h2>
+        <h3>ADVENTURE NOT FOUND</h3>
+        <p>You don't have any saved game yet. Start a new adventure!</p>
+
+        <button id="closeNoSavedGamePopup" type="button">
+            CONTINUE
+        </button>
+    </div>
+</div>
+
+    <!-- CHARACTER INTRO / NPC DIALOGUE -->
+    <div class="hero-dialogue" id="heroDialogue" style="display: none;">
+        <div class="dialogue-name" id="dialogueName">Adventurer</div>
+
+        <p id="heroDialogueText">
+            Huh...? Where am I? This place looks unfamiliar...
+        </p>
+
+        <button type="button" id="nextDialogueButton">
+            NEXT ▶
+        </button>
+    </div>
+
+    <!-- ITEM DETAILS POPUP -->
+    <div id="itemDetailsPopup" class="item-details-popup" hidden>
+        <div class="item-details-content">
+            <button id="closeItemDetails" class="close-item-details">X</button>
+
+            <div id="detailsItemIcon" class="details-item-icon">📦</div>
+            <h2 id="detailsItemName">Item Name</h2>
+
+            <p id="detailsItemDescription">
+                Item description goes here.
+            </p>
+
+            <p>Quantity: <span id="detailsItemQuantity">0</span></p>
+            <p>Effect: <span id="detailsItemEffect">None</span></p>
+
+            <button id="detailsUseButton">USE ITEM</button>
+        </div>
+    </div>
+
+    <!-- EQUIPMENT COMPARISON POPUP -->
+    <div id="equipmentComparisonPopup" class="equipment-comparison-popup" hidden>
+        <div class="equipment-comparison-content">
+            <button id="closeEquipmentComparison" class="close-equipment-popup">
+                X
+            </button>
+
+            <h2>EQUIPMENT COMPARISON</h2>
+
+            <div id="comparisonItemIcon">⚔️</div>
+            <h3 id="comparisonItemName">Iron Sword</h3>
+
+            <div class="comparison-stats">
+                <div class="comparison-stat">
+                    <h4>CURRENT</h4>
+                    <p>Strength: <span id="currentStrength">10</span></p>
+                    <p>Defense: <span id="currentDefense">5</span></p>
+                </div>
+
+                <div class="comparison-stat">
+                    <h4>AFTER EQUIP</h4>
+                    <p>Strength: <span id="newStrength">15</span></p>
+                    <p>Defense: <span id="newDefense">5</span></p>
+                </div>
+            </div>
+
+            <p id="equipmentBonus">+5 Strength</p>
+
+            <button id="confirmEquipButton">EQUIP</button>
+            <button id="cancelEquipButton">CANCEL</button>
+        </div>
+    </div>
+
+<!-- ROYAL THRONE CLUE POPUP -->
+<div id="throneCluePopup" class="throne-clue-popup" hidden>
+
+    <div class="throne-clue-content">
+
+        <h2>ANCIENT ROYAL CLUE</h2>
+
+        <img
+    src="img/items/royal-seal.png"
+    alt="Royal Seal"
+    class="royal-seal-logo"
+>
+
+        <p>
+            Beneath the King's throne lies an ancient message.
+            It speaks of a mysterious song hidden beyond these lands.
+        </p>
+
+        <button id="claimRoyalSealButton" type="button">
+    CLAIM ROYAL SEAL
+</button>
+
+        <button id="closeThroneClueButton" type="button">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+    <!-- =================================
+         LEVEL UP POPUP
+    ================================== -->
+
+    <div id="levelUpPopup" class="level-up-popup" hidden>
+
+        <div class="level-up-content">
+
+            <h2>LEVEL UP!</h2>
+
+            <p class="new-level">
+                LEVEL <span id="newLevel">2</span>
+            </p>
+
+            <p class="level-message">
+                Your character has become stronger!
+            </p>
+
+            <div class="level-bonuses">
+                <p>Health <span>+10</span></p>
+                <p>Strength <span>+2</span></p>
+                <p>Defense <span>+1</span></p>
+            </div>
+
+            <button id="closeLevelUp">
+                CONTINUE
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT MODULE -->
+
+    <script type="module" src="js/main.js"></script>
+
+    <!-- MYSTERIOUS FOREST RUINS -->
+<main id="mysteriousForestRuinsScreen" hidden>
+
+    <h1>MYSTERIOUS FOREST RUINS</h1>
+
+<p id="mysteriousRuinsStoryText">
+    You discover a mysterious traveler hiding behind the trees.
+    He gives you an Iron Sword to help you survive.
+</p>
+
+    <div id="mysteriousForestRuinsWorld" class="ancient-ruins-world">
+
+        <!-- NEW NPC: MYSTERIOUS TRAVELER -->
+        <div id="ironSwordTraveler">
+            <div class="iron-sword-traveler-sprite"></div>
+            <p>MYSTERIOUS TRAVELER</p>
+            <div id="ironSwordTravelerHint">
+                Press E to talk
+            </div>
+        </div>
+
+    </div>
+
+    <button id="returnFromMysteriousRuinsButton" type="button">
+        RETURN
+    </button>
+
+</main>
+
+    <!-- SECRET FOREST SCREEN -->
+<main id="secretForestScreen" hidden>
+    <div class="secret-forest-title">
+        SECRET FOREST
+    </div>
+
+    <div id="secretForestWorld" class="secret-forest-world">
+
+    <!-- LOST TRAVELER NPC -->
+    <div id="secretForestWorld" class="secret-forest-world">
+
+    <!-- HIDDEN PATH TO ZOMBIE LAND -->
+    <div id="zombiePathEntrance">
+        <div class="zombie-path-trail"></div>
+        <div class="zombie-path-foliage"></div>
+        <div id="zombiePathHint">
+            Press E to explore
+        </div>
+    </div>
+
+    <!-- LOST TRAVELER NPC -->
+    <div id="lostTraveler" class="lost-traveler">
+
+        <div class="lost-traveler-sprite"></div>
+
+        <div class="lost-traveler-name">
+            LOST TRAVELER
+        </div>
+
+        <div id="lostTravelerHint" class="lost-traveler-hint">
+            Press E to talk
+        </div>
+
+    </div>
+
+    <!-- Player characters will be moved here by JavaScript -->
+
+</div>
+        <div class="lost-traveler-sprite"></div>
+        <div class="lost-traveler-name">LOST TRAVELER</div>
+        <div id="lostTravelerHint" class="lost-traveler-hint">
+            Press E to talk
+        </div>
+    </div>
+
+    <!-- Player characters will be moved here by JavaScript -->
+
+</div>
+
+    <button id="returnToKingdomButton" type="button">
+        RETURN TO KINGDOM
+    </button>
+</main>
+
+</body>
+
+</html>
